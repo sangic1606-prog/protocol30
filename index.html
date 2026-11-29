@@ -1,0 +1,4040 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light"><head><script>(function(){
+function slug(s){
+  try{return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');}
+  catch(e){return s.trim().toLowerCase().replace(/[^a-z0-9\s_-]/g,'').replace(/\s+/g,'-');}
+}
+function findHashTarget(hash){
+  if(!hash||hash==='#')return null;
+  var raw=hash.charAt(0)==='#'?hash.slice(1):hash;
+  var dec=raw;
+  try{dec=decodeURIComponent(raw);}catch(e){}
+  var el=document.getElementById(raw)||document.getElementById(dec);
+  if(el)return el;
+  try{
+    if(typeof CSS!=='undefined'&&CSS.escape){
+      el=document.querySelector('[name="'+CSS.escape(raw)+'"]')||
+         document.querySelector('[name="'+CSS.escape(dec)+'"]');
+    }else{
+      var named=document.getElementsByName(raw);
+      if(named&&named.length>0)return named[0];
+    }
+  }catch(e){}
+  if(el)return el;
+  var targetSlug=slug(dec);
+  if(targetSlug){
+    var headings=document.querySelectorAll('h1,h2,h3,h4,h5,h6');
+    for(var i=0;i<headings.length;i++){
+      if(slug(headings[i].textContent||'')===targetSlug)return headings[i];
+    }
+  }
+  return null;
+}
+function getInPageHash(a,href){
+  if(href.charAt(0)==='#')return href;
+  try{
+    var u=new URL(href,window.location.href);
+    if(u.hash&&u.origin===window.location.origin&&u.pathname===window.location.pathname){
+      return u.hash;
+    }
+  }catch(e){}
+  return null;
+}
+function findAnchor(target){
+  var el=target instanceof Element?target:(target&&target.parentElement?target.parentElement:null);
+  return el&&typeof el.closest==='function'?el.closest('a'):null;
+}
+function configureAnchor(a){
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  if(getInPageHash(a,href)!==null)return;
+  var t=a.getAttribute('target');
+  if(!t||t.toLowerCase()!=='_blank'){a.setAttribute('target','_blank');}
+  if(!a.getAttribute('rel')){a.setAttribute('rel','noopener noreferrer');}
+}
+function configureAllAnchors(){
+  var anchors=document.querySelectorAll('a[href]');
+  for(var i=0;i<anchors.length;i++){configureAnchor(anchors[i]);}
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',configureAllAnchors,{once:true});
+}else{
+  configureAllAnchors();
+}
+document.addEventListener('click',function(event){
+  var a=findAnchor(event.target);
+  if(a)configureAnchor(a);
+},{capture:true});
+document.addEventListener('click',function(event){
+  if(event.defaultPrevented)return;
+  var a=findAnchor(event.target);
+  if(!a)return;
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  var hash=getInPageHash(a,href);
+  if(hash===null)return;
+  event.preventDefault();
+  if(hash==='#'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  var targetEl=findHashTarget(hash);
+  if(targetEl){targetEl.scrollIntoView({behavior:'smooth',block:'start'});}
+});
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PROTOCOL 30: FRESH START — 30 ноя — 30 дек 2026</title>
+
+  <!-- PWA & Mobile Native App Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Protocol 30">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#F4F7F4" id="meta-theme-color">
+
+  <!-- Inline SVG App Icon (Apple Touch Icon + Favicon) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231B4332'/%3E%3Cstop offset='100%25' stop-color='%232D6A4F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='42' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='90' r='58' fill='none' stroke='%2352B788' stroke-width='10' stroke-dasharray='270 95' stroke-linecap='round' transform='rotate(-90 90 90)'/%3E%3Ctext x='90' y='103' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='800' font-size='44'%3EP30%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231B4332'/%3E%3Cstop offset='100%25' stop-color='%232D6A4F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='42' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='90' r='58' fill='none' stroke='%2352B788' stroke-width='10' stroke-dasharray='270 95' stroke-linecap='round' transform='rotate(-90 90 90)'/%3E%3Ctext x='90' y='103' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='800' font-size='44'%3EP30%3C/text%3E%3C/svg%3E">
+
+  <!-- Google Fonts (with crisp offline system fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS — HEALTH & WELLNESS (LIGHT DEFAULT + CALM NIGHT)
+       ===================================================================== */
+    :root {
+      --bg: #F4F7F4;
+      --bg-subtle: #EAF0EB;
+      --surface: #FFFFFF;
+      --surface-soft: #F8FAF8;
+      --border: #E2EAE3;
+      --border-strong: #C9D8CC;
+
+      --text: #16231C;
+      --text-secondary: #4D6257;
+      --text-muted: #768B80;
+
+      --emerald: #1B4332;
+      --sage: #2D6A4F;
+      --sage-bright: #40916C;
+      --mint-light: #52B788;
+      --mint-bg: #E8F5EE;
+      --mint-border: #C4E6D3;
+
+      --amber: #D97706;
+      --amber-bg: #FEF4E6;
+      --amber-border: #F8D9A8;
+      --terra: #E07A5F;
+      --terra-bg: #FDF0EC;
+      --terra-border: #F5C9BC;
+
+      --danger: #C94A4A;
+      --danger-bg: #FCEEEE;
+      --danger-border: #F3C4C4;
+
+      --shadow-sm: 0 2px 10px rgba(27, 67, 50, 0.04);
+      --shadow-md: 0 10px 28px -8px rgba(27, 67, 50, 0.08);
+      --shadow-lg: 0 20px 44px -14px rgba(27, 67, 50, 0.16);
+      --radius-card: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --header-h: 62px;
+      --nav-h: 72px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0F1714;
+      --bg-subtle: #15201B;
+      --surface: #18231E;
+      --surface-soft: #1D2B25;
+      --border: #25362E;
+      --border-strong: #344B40;
+
+      --text: #EDF5F0;
+      --text-secondary: #AFC4B8;
+      --text-muted: #7B9487;
+
+      --emerald: #6EE7B7;
+      --sage: #52B788;
+      --sage-bright: #40916C;
+      --mint-light: #74C69D;
+      --mint-bg: rgba(82, 183, 136, 0.14);
+      --mint-border: rgba(82, 183, 136, 0.30);
+
+      --amber: #F59E0B;
+      --amber-bg: rgba(245, 158, 11, 0.13);
+      --amber-border: rgba(245, 158, 11, 0.30);
+      --terra: #EA8C72;
+      --terra-bg: rgba(224, 122, 95, 0.14);
+      --terra-border: rgba(224, 122, 95, 0.32);
+
+      --danger: #F27474;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --danger-border: rgba(239, 68, 68, 0.32);
+
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 28px -8px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 24px 48px -14px rgba(0, 0, 0, 0.65);
+    }
+
+    /* =====================================================================
+       2. BASE RESET & TYPOGRAPHY
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, h4, .font-head {
+      font-family: 'Plus Jakarta Sans', 'Manrope', -apple-system, sans-serif;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    p { margin: 0; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; padding: 0; }
+
+    /* =====================================================================
+       3. APP SHELL: TOP HEADER, MAIN CANVAS, BOTTOM TAB DOCK
+       ===================================================================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 14px;
+    }
+
+    .top-header-inner {
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 100%);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(27, 67, 50, 0.22);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 14px;
+      line-height: 1.15;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--sage);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hdr-btn {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .hdr-btn:active { transform: scale(0.95); }
+    .hdr-btn:hover { border-color: var(--border-strong); }
+
+    .hdr-btn-icon { width: 36px; padding: 0; font-size: 15px; }
+
+    .hdr-btn-sos {
+      background: var(--terra-bg);
+      border-color: var(--terra-border);
+      color: var(--terra);
+    }
+    .hdr-btn-sos:hover { background: color-mix(in srgb, var(--terra) 20%, var(--surface)); }
+
+    .hdr-install-label { display: none; }
+    @media (min-width: 480px) {
+      .hdr-install-label { display: inline; }
+    }
+
+    /* Main Scroll Area */
+    .app-main {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px 14px calc(var(--nav-h) + 34px + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 640px) {
+      .app-main { padding: 22px 22px calc(var(--nav-h) + 42px); }
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      animation: tabIn 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .tab-panel.active { display: block; }
+    @keyframes tabIn {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Bottom Navigation Bar (5 Tabs) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      justify-content: center;
+    }
+
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 680px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 14px;
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+    .nav-item svg {
+      width: 22px;
+      height: 22px;
+      stroke-width: 1.9;
+      transition: transform 0.2s ease;
+    }
+    .nav-item.active {
+      color: var(--emerald);
+      background: var(--mint-bg);
+    }
+    .nav-item.active svg {
+      transform: translateY(-1px);
+      stroke-width: 2.3;
+    }
+
+    /* =====================================================================
+       4. SHARED COMPONENTS (CARDS, PILLS, BUTTONS, INPUTS, SUB-TABS)
+       ===================================================================== */
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 10px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card-soft {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .card-mint {
+      background: var(--mint-bg);
+      border: 1px solid var(--mint-border);
+      border-radius: var(--radius-card);
+      padding: 18px;
+    }
+
+    .card-warn {
+      background: var(--danger-bg);
+      border: 1.5px solid var(--danger-border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      color: var(--danger);
+    }
+
+    .card-amber {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .section-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--mint-bg);
+      color: var(--emerald);
+      border: 1px solid var(--mint-border);
+    }
+    .pill-amber {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+    .pill-terra {
+      background: var(--terra-bg);
+      color: var(--terra);
+      border-color: var(--terra-border);
+    }
+    .pill-neutral {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border-color: var(--border);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 16px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: transform 0.14s ease, opacity 0.15s ease, background-color 0.18s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: #1B4332;
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(27, 67, 50, 0.22);
+    }
+    html[data-theme="dark"] .btn-primary {
+      background: #52B788;
+      color: #081C15;
+    }
+    .btn-secondary {
+      background: var(--mint-bg);
+      color: var(--emerald);
+      border: 1px solid var(--mint-border);
+    }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-terra {
+      background: var(--terra);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(224, 122, 95, 0.28);
+    }
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+    .btn-block { width: 100%; }
+
+    /* Segmented Sub-tabs */
+    .segmented {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 15px;
+    }
+    .seg-btn {
+      padding: 9px 10px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-align: center;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--emerald);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Form Controls */
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .input:focus {
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px var(--mint-bg);
+    }
+
+    /* Custom Wellness Checkbox */
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .check-row:hover { border-color: var(--border-strong); }
+    .check-row.done {
+      background: var(--mint-bg);
+      border-color: var(--mint-border);
+    }
+    .check-box {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      transition: all 0.18s ease;
+    }
+    .check-row.done .check-box {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+    .check-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .check-row.done .check-title {
+      text-decoration: line-through;
+      opacity: 0.72;
+    }
+    .check-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    /* Progress Bars */
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sage) 0%, var(--mint-light) 100%);
+      transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .bar-fill-amber { background: linear-gradient(90deg, #D97706, #F59E0B); }
+    .bar-fill-terra { background: linear-gradient(90deg, #E07A5F, #F2A28C); }
+    .bar-fill-danger { background: var(--danger); }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .grid-auto {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 600px) {
+      .grid-auto { grid-template-columns: repeat(2, 1fr); }
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* =====================================================================
+       5. TAB 1 SPECIFIC — HERO CARD & TACTILE TRACKERS
+       ===================================================================== */
+    .hero-card {
+      background: linear-gradient(145deg, #1B4332 0%, #265942 65%, #2D6A4F 100%);
+      color: #FFFFFF;
+      border-radius: 24px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 16px 36px -12px rgba(27, 67, 50, 0.38);
+    }
+    html[data-theme="dark"] .hero-card {
+      background: linear-gradient(145deg, #152E23 0%, #1C3D2E 65%, #214A38 100%);
+      border: 1px solid rgba(116, 198, 157, 0.22);
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(116, 198, 157, 0.25), transparent 70%);
+      top: -80px;
+      right: -60px;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .day-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 3px;
+    }
+    .day-switcher button {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .day-switcher button:hover { background: rgba(255, 255, 255, 0.15); }
+    .day-switcher select {
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 0 4px;
+      outline: none;
+      cursor: pointer;
+    }
+    .day-switcher select option {
+      background: #1B4332;
+      color: #FFFFFF;
+    }
+
+    .hero-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      flex-shrink: 0;
+    }
+    .ring-wrap svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .ring-pct {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .ring-lbl {
+      font-size: 10px;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+
+    .hero-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-stat-box {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 9px 10px;
+    }
+    .hero-stat-lbl { font-size: 10.5px; opacity: 0.78; }
+    .hero-stat-val { font-size: 15px; font-weight: 800; margin-top: 2px; }
+
+    /* Clean Day Big Tactile Button */
+    .clean-day-btn {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 18px;
+      border: 2px dashed var(--amber-border);
+      background: var(--amber-bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      transition: all 0.22s ease;
+    }
+    .clean-day-btn.confirmed {
+      border-style: solid;
+      border-color: var(--sage);
+      background: var(--mint-bg);
+    }
+    .clean-day-btn:active { transform: scale(0.985); }
+
+    /* Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--sage);
+      border: 3px solid var(--surface);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       6. TAB 3 SPECIFIC — WORKOUT MODE TOGGLE, SETS, POSTURE TIMER
+       ===================================================================== */
+    .mode-switch-big {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .mode-card-btn {
+      padding: 13px 12px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+    .mode-card-btn.active {
+      border-color: var(--sage);
+      background: var(--mint-bg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .day-pills-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .day-pills-row::-webkit-scrollbar { display: none; }
+    .day-pill {
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+    .day-pill.active {
+      background: #1B4332;
+      border-color: #1B4332;
+      color: #FFFFFF;
+    }
+    html[data-theme="dark"] .day-pill.active {
+      background: #52B788;
+      border-color: #52B788;
+      color: #081C15;
+    }
+
+    .set-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 800;
+      transition: all 0.15s ease;
+    }
+    .set-btn.done {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+
+    /* Sticky Rest Timer */
+    .rest-bar {
+      position: sticky;
+      top: calc(var(--header-h) + 8px);
+      z-index: 25;
+      background: color-mix(in srgb, var(--surface) 95%, transparent);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--mint-border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* =====================================================================
+       7. TAB 4 & 5 SPECIFIC — CALENDAR, PHOTOS, SLIDER, BADGES
+       ===================================================================== */
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+    .cal-cell {
+      aspect-ratio: 1 / 1.12;
+      min-height: 54px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      padding: 5px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.16s ease;
+    }
+    .cal-cell:hover { border-color: var(--sage); }
+    .cal-cell.selected {
+      border: 2px solid var(--sage);
+      background: var(--mint-bg);
+    }
+    .cal-cell.completed {
+      background: var(--mint-bg);
+      border-color: var(--mint-border);
+    }
+    .cal-cell.final-day {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+    .cal-num { font-size: 12px; font-weight: 800; color: var(--text); line-height: 1; }
+    .cal-icons { font-size: 10px; line-height: 1; letter-spacing: -1px; }
+    .cal-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border-strong); }
+    .cal-cell.completed .cal-dot { background: var(--sage); }
+
+    /* Before/After Comparison Slider */
+    .cmp-box {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 3 / 4;
+      margin: 0 auto;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #111815;
+      border: 1px solid var(--border-strong);
+      user-select: none;
+      touch-action: none;
+    }
+    .cmp-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      display: block;
+    }
+    .cmp-after {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .cmp-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2.5px;
+      background: #FFFFFF;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+    }
+    .cmp-knob {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: #1B4332;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+    .cmp-tag {
+      position: absolute;
+      top: 10px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(15, 23, 20, 0.72);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       8. MODALS (SOS SHIELD + INSTALL ON PHONE) & BREATHING 4-7-8
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(12, 22, 18, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 10px;
+    }
+    @media (min-width: 600px) {
+      .modal-backdrop { align-items: center; padding: 20px; }
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: sheetUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(20px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-body {
+      padding: 18px 20px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 4-7-8 Breathing Circle */
+    .breath-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 12px;
+      border-radius: 20px;
+      background: var(--mint-bg);
+      border: 1px solid var(--mint-border);
+      text-align: center;
+    }
+    .breath-ring {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(82, 183, 136, 0.35) 0%, rgba(45, 106, 79, 0.12) 70%);
+      border: 2px solid var(--sage);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform: scale(0.84);
+      transition: transform 1s ease-in-out, background-color 0.5s ease;
+      margin: 8px 0 14px;
+    }
+    .breath-ring.inhale {
+      transform: scale(1.16);
+      transition: transform 4s ease-out;
+      background: radial-gradient(circle, rgba(82, 183, 136, 0.55) 0%, rgba(45, 106, 79, 0.18) 70%);
+    }
+    .breath-ring.hold {
+      transform: scale(1.16);
+      transition: transform 0.3s linear;
+    }
+    .breath-ring.exhale {
+      transform: scale(0.82);
+      transition: transform 8s ease-in-out;
+    }
+
+    /* Toast & Confetti Canvas */
+    #toast {
+      position: fixed;
+      top: calc(var(--header-h) + 12px);
+      left: 50%;
+      transform: translate(-50%, -14px);
+      z-index: 80;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: #1B4332;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      max-width: 90vw;
+      text-align: center;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    #toast.error { background: var(--danger); }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+    }
+
+    /* Accordion */
+    details.wellness-acc {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    details.wellness-acc summary {
+      padding: 13px 15px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    details.wellness-acc summary::-webkit-details-marker { display: none; }
+    details.wellness-acc .acc-body {
+      padding: 0 15px 15px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    /* Subtle helper classes */
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .row-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 13.5px; }
+    .text-muted { color: var(--text-secondary); }
+    .text-faint { color: var(--text-muted); }
+    .text-sage { color: var(--sage); }
+    .text-amber { color: var(--amber); }
+    .text-terra { color: var(--terra); }
+    .fw-700 { font-weight: 700; }
+    .fw-800 { font-weight: 800; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <!-- Lightweight Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class=""></div>
+
+  <!-- ===================================================================
+       FIXED COMPACT TOP HEADER
+       =================================================================== -->
+  <header class="top-header">
+    <div class="top-header-inner">
+      <div class="brand-group">
+        <div class="brand-mark">P30</div>
+        <div class="brand-text">
+          <div class="brand-title">FRESH START</div>
+          <div class="brand-sub" id="hdr-day-status">День 1 • 30 ноя • LVL 1</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="hdr-btn hdr-btn-icon" id="theme-toggle-btn" onclick="toggleTheme()" title="Сменить тему (День/Ночь)" aria-label="Сменить тему">☀️</button>
+        <button class="hdr-btn" onclick="openInstallModal()" title="Установить на телефон">
+          <span>📲</span>
+          <span class="hdr-install-label">На телефон</span>
+        </button>
+        <button class="hdr-btn hdr-btn-sos" onclick="openSosModal()" title="SOS-Щит: 20:00–23:30">
+          <span>🛡️</span>
+          <span>SOS</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================
+       MAIN APPLICATION CANVAS (5 TABS)
+       =================================================================== -->
+  <main class="app-main">
+
+    <!-- ===============================================================
+         TAB 1: СЕГОДНЯ (КОМАНДНЫЙ ЦЕНТР ДНЯ)
+         =============================================================== -->
+    <section id="tab-today" class="tab-panel active stack">
+
+      <!-- 1. Hero & Status Card -->
+      <div class="hero-card">
+        <div class="hero-top">
+          <span class="pill" id="today-mode-badge" style="background: rgba(255,255,255,0.16); color: #fff; border-color: rgba(255,255,255,0.25);">📚 Учёба + Тренировка</span>
+          <div class="day-switcher">
+            <button onclick="shiftSelectedDay(-1)" aria-label="Предыдущий день">‹</button>
+            <select id="today-day-select" onchange="selectDay(parseInt(this.value, 10))" aria-label="Выбрать день"><option value="1" selected="">День 1 (30 ноя)</option><option value="2">День 2 (1 дек)</option><option value="3">День 3 (2 дек)</option><option value="4">День 4 (3 дек)</option><option value="5">День 5 (4 дек)</option><option value="6">День 6 (5 дек)</option><option value="7">День 7 (6 дек)</option><option value="8">День 8 (7 дек)</option><option value="9">День 9 (8 дек)</option><option value="10">День 10 (9 дек)</option><option value="11">День 11 (10 дек)</option><option value="12">День 12 (11 дек)</option><option value="13">День 13 (12 дек)</option><option value="14">День 14 (13 дек)</option><option value="15">День 15 (14 дек)</option><option value="16">День 16 (15 дек)</option><option value="17">День 17 (16 дек)</option><option value="18">День 18 (17 дек)</option><option value="19">День 19 (18 дек)</option><option value="20">День 20 (19 дек)</option><option value="21">День 21 (20 дек)</option><option value="22">День 22 (21 дек)</option><option value="23">День 23 (22 дек)</option><option value="24">День 24 (23 дек)</option><option value="25">День 25 (24 дек)</option><option value="26">День 26 (25 дек)</option><option value="27">День 27 (26 дек)</option><option value="28">День 28 (27 дек)</option><option value="29">День 29 (28 дек)</option><option value="30">День 30 (29 дек)</option><option value="31">Финал (30 дек)</option></select>
+            <button onclick="shiftSelectedDay(1)" aria-label="Следующий день">›</button>
+          </div>
+        </div>
+
+        <div class="hero-main">
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:11px; opacity:0.8; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;">30 ноября — 30 декабря 2026</div>
+            <h1 class="font-head" id="hero-day-heading" style="font-size:24px; font-weight:800; margin-top:4px; line-height:1.15;">День 1 • Пн, 30 ноя</h1>
+            <p id="hero-day-sub" style="font-size:13px; opacity:0.88; margin-top:4px;">Верх А (ширина спины + дельты)</p>
+
+            <!-- Level + XP bar -->
+            <div style="margin-top:12px;">
+              <div class="row-between" style="font-size:11.5px; font-weight:700; margin-bottom:5px;">
+                <span id="hero-lvl-label">Уровень 1 • Стартер</span>
+                <span id="hero-xp-label" style="color:#B7E4C7;">0 XP</span>
+              </div>
+              <div style="height:7px; border-radius:999px; background:rgba(255,255,255,0.18); overflow:hidden;">
+                <div id="hero-xp-bar" style="height:100%; width:4%; border-radius:999px; background:linear-gradient(90deg, #95D5B2, #FDE68A); transition:width 0.4s ease;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Circular Day Progress Ring -->
+          <div class="ring-wrap">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="9"></circle>
+              <circle id="today-ring-arc" cx="50" cy="50" r="42" fill="none" stroke="#95D5B2" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89" style="transition: stroke-dashoffset 0.45s; stroke-dashoffset: 263.89;"></circle>
+            </svg>
+            <div class="ring-center">
+              <div class="ring-pct" id="today-ring-pct">0%</div>
+              <div class="ring-lbl">дня</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stats-strip">
+          <div class="hero-stat-box">
+            <div class="hero-stat-lbl">Рейтинг формы</div>
+            <div class="hero-stat-val" id="hero-rating-val">48 / 100</div>
+          </div>
+          <div class="hero-stat-box">
+            <div class="hero-stat-lbl">Чистая серия</div>
+            <div class="hero-stat-val" id="hero-streak-val">🔥 0 дн</div>
+          </div>
+          <div class="hero-stat-box">
+            <div class="hero-stat-lbl">Вес утром</div>
+            <div class="hero-stat-val" id="hero-weight-val">78.0 кг</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Clean Day Big Confirmation Button -->
+      <button id="clean-day-btn" class="clean-day-btn" onclick="toggleCleanDay()">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span id="clean-day-icon" style="font-size:26px;">🌿</span>
+          <div>
+            <div class="fw-800 text-sm" id="clean-day-title">Подтвердить чистый день (0 травы / 0 мусора)</div>
+            <div class="text-xs text-muted" id="clean-day-sub">Нажми вечером, когда прошёл день чисто — получишь +50 XP и +1 к серии</div>
+          </div>
+        </div>
+        <span class="pill pill-amber" id="clean-day-badge">+50 XP</span>
+      </button>
+
+      <!-- 3. Quick Health Trackers (Water, Steps, Weight) -->
+      <div class="grid-3">
+        <!-- Water Tracker -->
+        <div class="card" style="padding:15px;">
+          <div class="row-between">
+            <span class="fw-800 text-sm">💧 Вода</span>
+            <span class="pill" id="water-val-pill">0.00 / 2.75 л</span>
+          </div>
+          <div class="bar-track mt-2">
+            <div id="water-bar" class="bar-fill" style="width:0%;"></div>
+          </div>
+          <div class="row-between mt-3">
+            <button class="btn btn-outline btn-sm" onclick="adjustWater(-250)">−250 мл</button>
+            <button class="btn btn-primary btn-sm" onclick="adjustWater(250)">+250 мл</button>
+          </div>
+          <div id="water-evening-note" class="text-xs text-muted mt-2" style="line-height:1.35;">Цель 2.75 л до 19:30 — выводит лишнюю воду и убирает отёки лица.</div>
+        </div>
+
+        <!-- Steps Tracker -->
+        <div class="card" style="padding:15px;">
+          <div class="row-between">
+            <span class="fw-800 text-sm">🚶 Шаги</span>
+            <span class="pill" id="steps-val-pill">0 / 11 000</span>
+          </div>
+          <div class="mt-3">
+            <input type="range" id="steps-slider" min="0" max="15000" step="500" value="0" oninput="setSteps(parseInt(this.value, 10))">
+          </div>
+          <div class="row-between mt-2">
+            <button class="btn btn-outline btn-sm" onclick="adjustSteps(-1000)">−1000</button>
+            <button class="btn btn-secondary btn-sm" onclick="adjustSteps(1000)">+1000</button>
+          </div>
+          <div class="text-xs text-muted mt-2">Цель: 10 000 – 12 000 шагов (без бега 10 км).</div>
+        </div>
+
+        <!-- Morning Weight Quick Log -->
+        <div class="card" style="padding:15px;">
+          <div class="row-between">
+            <span class="fw-800 text-sm">⚖️ Вес утром</span>
+            <span class="pill pill-amber" id="today-weight-delta">Цель: 73.5 кг</span>
+          </div>
+          <div style="display:flex; gap:6px; margin-top:10px;">
+            <input type="number" step="0.1" min="50" max="120" id="today-weight-input" class="input" placeholder="77.4" style="padding:8px 10px;">
+            <button class="btn btn-primary btn-sm" onclick="logWeightFromToday()">Ок</button>
+          </div>
+          <div class="text-xs text-muted mt-2" id="today-weight-hint">Старт 30 ноя: 78.0 кг. Взвешивайся натощак.</div>
+        </div>
+      </div>
+
+      <!-- 4. Auto-Reminders for Selected Day -->
+      <div class="card-mint" id="today-reminders-card" style="padding:14px 16px;">
+        <div class="fw-800 text-xs" style="color:var(--emerald); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:8px;">
+          📌 Особые задачи и график на этот день
+        </div>
+        <div id="today-reminders-list" class="row-wrap"><span class="pill" style="background:var(--surface);">🪒 Гладкое бритьё по росту волос</span><span class="pill" style="background:var(--surface);">🛏️ Сменить наволочку</span><span class="pill" style="background:var(--surface);">🛒 Закупка Lidl №1 (на Пн–Чт)</span><span class="pill" style="background:var(--surface);">📷 Контрольное фото (Анфас + Профиль)</span><span class="pill" style="background:var(--surface);">🧴 Вечер: Азелаинка на сухую кожу</span></div>
+      </div>
+
+      <!-- 5. Today's Quests -->
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Квесты дня</h2>
+            <p class="section-sub" id="today-quests-sub">Отмечай шаги по ходу дня — набирай XP и закрывай день на 100%.</p>
+          </div>
+          <span class="pill" id="today-quests-count">0 / 6</span>
+        </div>
+        <div id="today-quests-list" class="stack-sm">
+          <div class="check-row " onclick="toggleTodayQuest('amSkin', 15)">
+            <div class="check-box"></div>
+            <div style="flex:1; min-width:0;">
+              <div class="check-title">Утренний уход + SPF 50+</div>
+              <div class="check-sub">Balea Med гель + бумажное полотенце + SPF 50+ (защита пятен).</div>
+            </div>
+            <span class="pill pill-amber" style="flex-shrink:0;">+15 XP</span>
+          </div>
+        
+          <div class="check-row " onclick="toggleTodayQuest('macros', 25)">
+            <div class="check-box"></div>
+            <div style="flex:1; min-width:0;">
+              <div class="check-title">Питание 1 850 ккал / 150 г белка</div>
+              <div class="check-sub">Без соли после 18:00, ужин до 20:00 + мятная паста.</div>
+            </div>
+            <span class="pill pill-amber" style="flex-shrink:0;">+25 XP</span>
+          </div>
+        
+          <div class="check-row " onclick="toggleTodayQuest('train', 30)">
+            <div class="check-box"></div>
+            <div style="flex:1; min-width:0;">
+              <div class="check-title">Тренировка (В зале): Верх А (ширина спины + дельты)</div>
+              <div class="check-sub">45–55 мин под V-силуэт (переключить Зал/Дом можно во вкладке «Тренировки»).</div>
+            </div>
+            <span class="pill pill-amber" style="flex-shrink:0;">+30 XP</span>
+          </div>
+        
+          <div class="check-row " onclick="toggleTodayQuest('posture', 15)">
+            <div class="check-box"></div>
+            <div style="flex:1; min-width:0;">
+              <div class="check-title">Осанка 7 минут (Chin Tucks + Wall Angels)</div>
+              <div class="check-sub">У стены + растяжка грудных в дверном проёме.</div>
+            </div>
+            <span class="pill pill-amber" style="flex-shrink:0;">+15 XP</span>
+          </div>
+        
+          <div class="check-row " onclick="toggleTodayQuest('pmSkin', 15)">
+            <div class="check-box"></div>
+            <div style="flex:1; min-width:0;">
+              <div class="check-title">Вечерний уход + Азелаинка</div>
+              <div class="check-sub">Недели 1–2 (через вечер): умывание → 10 мин сухая кожа → горошина Skinoren → через 15 мин крем.</div>
+            </div>
+            <span class="pill pill-amber" style="flex-shrink:0;">+15 XP</span>
+          </div>
+        
+          <div class="check-row " onclick="toggleTodayQuest('music', 20)">
+            <div class="check-box"></div>
+            <div style="flex:1; min-width:0;">
+              <div class="check-title">30–45 мин на музыку / TikTok-заготовки</div>
+              <div class="check-sub">Сводить трек, нарезать сниппеты или снять атмосферный кадр.</div>
+            </div>
+            <span class="pill pill-amber" style="flex-shrink:0;">+20 XP</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         TAB 2: ПИТАНИЕ И БЮДЖЕТ (ЧЕХИЯ: LIDL + МИКРОВОЛНОВКА)
+         =============================================================== -->
+    <section id="tab-nutrition" class="tab-panel stack">
+      <div>
+        <h2 class="section-title" style="font-size:21px;">Питание и бюджет (Чехия)</h2>
+        <p class="section-sub">1 850 ккал • 150 г белка • 2 похода в Lidl в неделю • Микроволновка на работе.</p>
+      </div>
+
+      <!-- Sub-tabs -->
+      <div class="segmented">
+        <button class="seg-btn active" id="nut-sub-builder" onclick="setNutritionSub('builder')">🍽️ Конструктор</button>
+        <button class="seg-btn" id="nut-sub-lidl" onclick="setNutritionSub('lidl')">🛒 Lidl 2×/нед</button>
+        <button class="seg-btn" id="nut-sub-budget" onclick="setNutritionSub('budget')">💰 Смета 30д</button>
+      </div>
+
+      <!-- SUB-TAB 2.1: MEAL BUILDER -->
+      <div id="nut-panel-builder" class="stack">
+        <!-- Day Mode Toggle -->
+        <div class="mode-switch-big">
+          <button id="meal-mode-study" class="mode-card-btn active" onclick="setMealDayMode('study')">
+            <div class="fw-800 text-sm">📚 Учебный (Пн–Чт)</div>
+            <div class="text-xs text-muted mt-2" style="margin-top:2px;">Домашний завтрак и ужин</div>
+          </button>
+          <button id="meal-mode-work" class="mode-card-btn" onclick="setMealDayMode('work')">
+            <div class="fw-800 text-sm">💼 Рабочий (Пт–Вс)</div>
+            <div class="text-xs text-muted mt-2" style="margin-top:2px;">6 контейнеров + микроволновка</div>
+          </button>
+        </div>
+
+        <!-- Sticky Macro Meter + Presets -->
+        <div class="card" style="border-color:var(--mint-border);">
+          <div class="row-between" style="margin-bottom:10px; flex-wrap:wrap;">
+            <span class="fw-800 text-sm">КБЖУ твоего дня</span>
+            <div class="row-wrap">
+              <button class="btn btn-secondary btn-sm" onclick="applyMealPreset('study')">Учебный</button>
+              <button class="btn btn-secondary btn-sm" onclick="applyMealPreset('work')">Контейнер</button>
+              <button class="btn btn-secondary btn-sm" onclick="applyMealPreset('protein')">Макс. белок</button>
+              <button class="btn btn-secondary btn-sm" onclick="applyMealPreset('potassium')">Анти-отёк</button>
+            </div>
+          </div>
+
+          <div class="grid-4">
+            <div class="card-soft" style="padding:10px;">
+              <div class="row-between text-xs"><span class="text-muted">Ккал</span><strong id="m-kcal">0</strong></div>
+              <div class="bar-track mt-2"><div id="mb-kcal" class="bar-fill"></div></div>
+              <div class="text-xs text-faint" style="margin-top:4px;">Цель: 1850</div>
+            </div>
+            <div class="card-soft" style="padding:10px;">
+              <div class="row-between text-xs"><span class="text-muted">Белки</span><strong id="m-p" class="text-sage">0 г</strong></div>
+              <div class="bar-track mt-2"><div id="mb-p" class="bar-fill"></div></div>
+              <div class="text-xs text-faint" style="margin-top:4px;">Цель: 150 г</div>
+            </div>
+            <div class="card-soft" style="padding:10px;">
+              <div class="row-between text-xs"><span class="text-muted">Жиры</span><strong id="m-f" class="text-amber">0 г</strong></div>
+              <div class="bar-track mt-2"><div id="mb-f" class="bar-fill bar-fill-amber"></div></div>
+              <div class="text-xs text-faint" style="margin-top:4px;">Цель: 55 г</div>
+            </div>
+            <div class="card-soft" style="padding:10px;">
+              <div class="row-between text-xs"><span class="text-muted">Угли</span><strong id="m-c">0 г</strong></div>
+              <div class="bar-track mt-2"><div id="mb-c" class="bar-fill bar-fill-terra"></div></div>
+              <div class="text-xs text-faint" style="margin-top:4px;">Цель: 185 г</div>
+            </div>
+          </div>
+          <div id="macro-verdict" class="text-xs fw-700 mt-3 text-sage"></div>
+        </div>
+
+        <!-- 75-min Thursday Batch Prep Guide -->
+        <details class="wellness-acc">
+          <summary>
+            <span>⏱️ Инструкция: 6 контейнеров на Пт–Вс за 75 минут (Четверг 19:30)</span>
+            <span class="pill">Открыть</span>
+          </summary>
+          <div class="acc-body stack-sm">
+            <div><strong>19:30 – 19:45:</strong> Разогрей духовку на 200°C. Нарежь 1,15 кг куриного/индейкиного филе и 750 г картофеля дольками, сбрызни 1 ст.л. оливкового масла, добавь паприку, чеснок, перец и минимум соли. Поставь оба противня в духовку.</div>
+            <div><strong>19:45 – 20:05:</strong> Поставь вариться 240 г сухого риса басмати (15 мин под крышкой). Параллельно быстро пропарь замороженную брокколи/овощную смесь (6 мин).</div>
+            <div><strong>20:05 – 20:25:</strong> Достань мясо и картофель (запекаются ~30–35 мин), дай остыть 10 минут, чтобы в контейнерах не было конденсата.</div>
+            <div><strong>20:25 – 20:45:</strong> Разложи на кухонных весах ровно по <strong>6 контейнерам</strong>: 3 контейнера «Обед» (мясо + рис + овощи) и 3 контейнера «Ужин» (мясо + картофель/тортилья + овощи). Утром в Пт/Сб/Вс просто берёшь 2 бокса + Skyr + фрукт и греешь на работе в микроволновке!</div>
+          </div>
+        </details>
+
+        <!-- Meal Slots -->
+        <div id="meal-slots-container" class="stack"></div>
+      </div>
+
+      <!-- SUB-TAB 2.2: LIDL 2x/WEEK + WALLET TRACKER -->
+      <div id="nut-panel-lidl" class="stack" style="display:none;">
+        <!-- Anti-Chaos Weekly Wallet -->
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h3 class="section-title">Кошелёк «Анти-хаос» (неделя)</h3>
+              <p class="section-sub">Отдельная карта / конверт ровно на 1 800 Kč. В večerka и пекарни не заходим.</p>
+            </div>
+            <span class="pill" id="wallet-left-pill">Остаток: 1 800 Kč</span>
+          </div>
+          <div class="bar-track">
+            <div id="wallet-bar" class="bar-fill" style="width:0%;"></div>
+          </div>
+          <div class="row-between mt-3" style="flex-wrap:wrap;">
+            <div style="display:flex; gap:6px; flex:1; min-width:200px;">
+              <input type="number" id="wallet-add-input" class="input" placeholder="Потратил в Lidl (Kč)" style="padding:8px 10px;">
+              <button class="btn btn-primary btn-sm" onclick="addWalletSpend()">+ Добавить</button>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="resetWalletWeek()">↻ Новая неделя</button>
+          </div>
+          <div class="row-between text-xs text-muted mt-2">
+            <span id="wallet-spent-label">Потрачено на этой неделе: 0 Kč</span>
+            <span>Лимит: 1 800 Kč</span>
+          </div>
+        </div>
+
+        <!-- Trip 1 vs Trip 2 -->
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h3 class="section-title">Список продуктов в Lidl</h3>
+              <p class="section-sub">Ходи строго сытым и только по списку.</p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="resetLidlChecks()">↻ Сбросить галочки</button>
+          </div>
+          <div class="segmented" style="margin-bottom:14px;">
+            <button class="seg-btn active" id="lidl-trip-btn-1" onclick="setLidlTrip(1)">Заход №1: Вс/Пн (~950 Kč)</button>
+            <button class="seg-btn" id="lidl-trip-btn-2" onclick="setLidlTrip(2)">Заход №2: Чт 18:00 (~650 Kč)</button>
+          </div>
+          <div id="lidl-checklist" class="stack-sm"></div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 2.3: FULL 30-DAY STARTUP BUDGET -->
+      <div id="nut-panel-budget" class="stack" style="display:none;">
+        <div class="card-mint">
+          <div class="row-between" style="flex-wrap:wrap;">
+            <div>
+              <div class="text-xs fw-700 text-sage" style="text-transform:uppercase;">Общая смета на 30 дней</div>
+              <div class="font-head fw-800" id="budget-grand-total" style="font-size:28px; color:var(--emerald); margin-top:2px;">~9 260 Kč</div>
+              <div class="text-xs text-muted">≈ 308 Kč/день — дешевле доставок, вечёрок и травы.</div>
+            </div>
+            <div class="segmented" style="min-width:190px;">
+              <button class="seg-btn active" id="tar-opt" onclick="setTariff('optimum')">Оптимум</button>
+              <button class="seg-btn" id="tar-eco" onclick="setTariff('economy')">Эконом</button>
+            </div>
+          </div>
+
+          <div class="grid-2 mt-3">
+            <div class="card" style="padding:12px;">
+              <div class="text-xs text-muted">Уже куплено (старт)</div>
+              <div class="fw-800 text-sage" id="budget-bought-kc" style="font-size:17px;">0 Kč</div>
+            </div>
+            <div class="card" style="padding:12px;">
+              <div class="text-xs text-muted">Осталось докупить</div>
+              <div class="fw-800 text-amber" id="budget-left-kc" style="font-size:17px;">0 Kč</div>
+            </div>
+          </div>
+          <div class="bar-track mt-3" style="background:rgba(27,67,50,0.12);">
+            <div id="budget-progress-bar" class="bar-fill" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <div id="starter-stores-container" class="stack"></div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         TAB 3: ТРЕНИРОВКИ (ЗАЛ + БЕЗ ЗАЛА) И ОСАНКА
+         =============================================================== -->
+    <section id="tab-workouts" class="tab-panel stack">
+      <div>
+        <h2 class="section-title" style="font-size:21px;">Тренировки V-Силуэт и Осанка</h2>
+        <p class="section-sub">Геометрия под 170 см: широкие дельты + верх спины + узкая талия. Пн–Чт силовые, Пт–Вс восстановление.</p>
+      </div>
+
+      <!-- BIG MODE SWITCH: GYM vs HOME / PLAYGROUND -->
+      <div class="mode-switch-big">
+        <button id="wk-mode-gym" class="mode-card-btn active" onclick="setWorkoutMode('gym')">
+          <div class="fw-800 text-sm">🏋️ В зале</div>
+          <div class="text-xs text-muted" style="margin-top:2px;">Тренажёры, блоки и гантели</div>
+        </button>
+        <button id="wk-mode-home" class="mode-card-btn" onclick="setWorkoutMode('home')">
+          <div class="fw-800 text-sm">🏠 Дома / Площадка</div>
+          <div class="text-xs text-muted" style="margin-top:2px;">Без зала: комната, рюкзак, турник</div>
+        </button>
+      </div>
+
+      <!-- Sticky Floating Rest Timer -->
+      <div class="rest-bar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="pill" id="rest-display" style="font-size:15px; padding:6px 12px;">01:30</span>
+          <div>
+            <div class="fw-800 text-xs">Таймер отдыха</div>
+            <div class="text-xs text-faint" id="rest-hint">Нажми на подход или выбери время</div>
+          </div>
+        </div>
+        <div class="row-wrap" style="gap:5px;">
+          <button class="btn btn-secondary btn-sm" onclick="startRestTimer(60)">60с</button>
+          <button class="btn btn-secondary btn-sm" onclick="startRestTimer(90)">90с</button>
+          <button class="btn btn-secondary btn-sm" onclick="startRestTimer(120)">120с</button>
+          <button class="btn btn-outline btn-sm" id="rest-pause-btn" onclick="togglePauseRest()">⏸</button>
+          <button class="btn btn-outline btn-sm" onclick="resetRestTimer()">↺</button>
+        </div>
+      </div>
+
+      <!-- Weekday Pills -->
+      <div class="day-pills-row" id="wk-day-pills"></div>
+
+      <!-- 170 cm Biomechanics Guardrail -->
+      <div class="card-amber" style="display:flex; gap:10px; align-items:flex-start;">
+        <span style="font-size:18px;">📐</span>
+        <div class="text-xs" style="line-height:1.45;">
+          <strong>Правило роста 170 см:</strong> НЕ делай шраги/тяжёлые тяги к подбородку (укорачивают шею) и боковые наклоны с весом (расширяют талию). Оставляй 1–2 повтора в запасе (RIR 1–2).
+        </div>
+      </div>
+
+      <!-- Exercises List -->
+      <div id="wk-exercises-list" class="stack-sm"></div>
+
+      <!-- Minimalist SVG Visuals: V-Silhouette & Cervical Alignment -->
+      <div class="grid-auto">
+        <div class="card" style="display:flex; align-items:center; gap:14px; padding:15px;">
+          <svg viewBox="0 0 110 128" style="width:76px; height:90px; flex-shrink:0;">
+            <circle cx="55" cy="18" r="10" fill="none" stroke="var(--text-muted)" stroke-width="2"></circle>
+            <line x1="50" y1="28" x2="50" y2="39" stroke="var(--text-muted)" stroke-width="2"></line>
+            <line x1="60" y1="28" x2="60" y2="39" stroke="var(--text-muted)" stroke-width="2"></line>
+            <ellipse cx="23" cy="48" rx="10" ry="8" fill="var(--mint-bg)" stroke="var(--sage)" stroke-width="2"></ellipse>
+            <ellipse cx="87" cy="48" rx="10" ry="8" fill="var(--mint-bg)" stroke="var(--sage)" stroke-width="2"></ellipse>
+            <path d="M29 43 L81 43 L68 100 L42 100 Z" fill="var(--mint-bg)" stroke="var(--sage)" stroke-width="2" stroke-linejoin="round"></path>
+            <line x1="15" y1="35" x2="95" y2="35" stroke="var(--sage)" stroke-width="1.3" stroke-dasharray="3 2"></line>
+            <line x1="40" y1="108" x2="70" y2="108" stroke="var(--amber)" stroke-width="1.3" stroke-dasharray="3 2"></line>
+            <text x="55" y="123" text-anchor="middle" fill="var(--text-muted)" font-size="8.5" font-weight="700">V-СИЛУЭТ</text>
+          </svg>
+          <div>
+            <div class="fw-800 text-sm">Визуально +3–4 см роста</div>
+            <p class="text-xs text-muted mt-2">Средние и задние дельты расширяют верх, а прямая шея и узкая талия вытягивают силуэт.</p>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; align-items:center; gap:14px; padding:15px;">
+          <svg viewBox="0 0 110 128" style="width:76px; height:90px; flex-shrink:0;">
+            <line x1="20" y1="12" x2="20" y2="110" stroke="var(--border-strong)" stroke-width="3" stroke-linecap="round"></line>
+            <circle cx="68" cy="28" r="10" fill="none" stroke="var(--terra)" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.65"></circle>
+            <path d="M62 39 Q48 56 44 92" fill="none" stroke="var(--terra)" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.65"></path>
+            <circle cx="38" cy="26" r="10" fill="var(--mint-bg)" stroke="var(--sage)" stroke-width="2"></circle>
+            <path d="M36 37 L35 96" stroke="var(--sage)" stroke-width="2.5" stroke-linecap="round"></path>
+            <line x1="60" y1="26" x2="50" y2="26" stroke="var(--amber)" stroke-width="2"></line>
+            <polygon points="50,23 50,29 45,26" fill="var(--amber)"></polygon>
+            <text x="58" y="123" text-anchor="middle" fill="var(--text-muted)" font-size="8.5" font-weight="700">CHIN TUCKS</text>
+          </svg>
+          <div>
+            <div class="fw-800 text-sm">Чёткая линия челюсти</div>
+            <p class="text-xs text-muted mt-2">Вытягивая затылок вдоль стены, ты убираешь наклон шеи вперёд и «второй подбородок».</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE 7-MINUTE POSTURE TRAINER -->
+      <div class="card" style="border-color:var(--mint-border);">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title">🧘 Интерактивный гид осанки (7 мин)</h3>
+            <p class="section-sub">Каждый вечер дома в 22:30 (даже в рабочие Пт–Вс).</p>
+          </div>
+          <span class="pill" id="posture-step-badge">Шаг 1 / 3</span>
+        </div>
+
+        <div class="card-mint" style="text-align:center; padding:18px;">
+          <div class="text-xs fw-700 text-sage" id="posture-phase-lbl">ГОТОВ К СТАРТУ</div>
+          <div class="font-head fw-800" id="posture-ex-name" style="font-size:19px; margin-top:4px;">Chin Tucks у стены (3×15, пауза 3с)</div>
+          <div class="font-head fw-800" id="posture-timer-big" style="font-size:40px; color:var(--emerald); margin:8px 0;">00:45</div>
+          <p class="text-xs text-muted" id="posture-ex-desc" style="max-width:440px; margin:0 auto;">Прижми затылок, лопатки и таз к стене. Мягко втяни подбородок горизонтально назад на 3 секунды, не наклоняя голову вниз.</p>
+
+          <div class="row-wrap" style="justify-content:center; margin-top:14px;">
+            <button class="btn btn-primary btn-sm" id="posture-start-btn" onclick="togglePostureTrainer()">▶ Старт шага</button>
+            <button class="btn btn-outline btn-sm" onclick="nextPostureStep()">Следующий шаг →</button>
+            <button class="btn btn-outline btn-sm" onclick="resetPostureTrainer()">↺ Сброс</button>
+          </div>
+        </div>
+
+        <div class="grid-3 mt-3">
+          <button class="card-soft" style="text-align:left;" onclick="selectPostureStep(0)">
+            <div class="text-xs fw-800 text-sage">1. Chin Tucks</div>
+            <div class="text-xs text-muted">3 × 15 (пауза 3с)</div>
+          </button>
+          <button class="card-soft" style="text-align:left;" onclick="selectPostureStep(1)">
+            <div class="text-xs fw-800 text-sage">2. Wall Angels</div>
+            <div class="text-xs text-muted">3 × 12 у стены</div>
+          </button>
+          <button class="card-soft" style="text-align:left;" onclick="selectPostureStep(2)">
+            <div class="text-xs fw-800 text-sage">3. Грудные в проёме</div>
+            <div class="text-xs text-muted">2 × 45 сек</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         TAB 4: УХОД, ПРАВИЛА И КАРТА 30 ДНЕЙ
+         =============================================================== -->
+    <section id="tab-plan" class="tab-panel stack">
+      <div>
+        <h2 class="section-title" style="font-size:21px;">Уход, правила и план</h2>
+        <p class="section-sub">Кожа без пятен, текстурный волфкат, стиль 170 см, 8 правил и карта кампании.</p>
+      </div>
+
+      <div class="segmented">
+        <button class="seg-btn active" id="plan-sub-care" onclick="setPlanSub('care')">🧴 Кожа и Стиль</button>
+        <button class="seg-btn" id="plan-sub-rules" onclick="setPlanSub('rules')">📜 Правила</button>
+        <button class="seg-btn" id="plan-sub-cal" onclick="setPlanSub('cal')">🗓️ 30д + TikTok</button>
+      </div>
+
+      <!-- SUB-TAB 4.1: SKIN, WOLFCUT, BARBER & STYLE -->
+      <div id="plan-panel-care" class="stack">
+        <!-- Critical Mixa Warning -->
+        <div class="card-warn">
+          <div class="fw-800 text-sm">⛔ СТОП: НЕ мажь Mixa Urea Cica Repair+ на лицо!</div>
+          <div class="text-xs mt-2" style="color:var(--text);">
+            Белая банка с красной крышкой — плотный крем для сухой кожи тела/рук. На лице он забивает поры и вызывает новые прыщи на щеках. Убери его с лица.
+          </div>
+        </div>
+
+        <!-- Skincare AM / PM -->
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h3 class="section-title">Уход за кожей (акне + постакне)</h3>
+              <p class="section-sub" id="azelaic-auto-hint">Нед. 1–2: азелаинка через вечер. Нед. 3–4: каждый вечер.</p>
+            </div>
+            <div class="segmented" style="min-width:160px;">
+              <button class="seg-btn active" id="skin-tab-am" onclick="setSkinTab('am')">☀️ Утро</button>
+              <button class="seg-btn" id="skin-tab-pm" onclick="setSkinTab('pm')">🌙 Вечер</button>
+            </div>
+          </div>
+          <div id="skin-steps-list" class="stack-sm"></div>
+          <div class="grid-3 mt-3">
+            <div class="card-soft text-xs"><strong>🛏️ Наволочка:</strong> менять каждые 3 дня.</div>
+            <div class="card-soft text-xs"><strong>🪒 Бритьё:</strong> каждые 2 дня по росту волос (без пушка).</div>
+            <div class="card-soft text-xs"><strong>🩹 Прыщи:</strong> не давить! Клей патчи Balea на ночь.</div>
+          </div>
+        </div>
+
+        <!-- Wolfcut / Shag Hair Guide + SVG + Barber CZ -->
+        <div class="card stack-sm">
+          <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
+            <svg viewBox="0 0 120 130" style="width:94px; height:102px; flex-shrink:0; background:var(--surface-soft); border:1px solid var(--border); border-radius:16px; padding:6px;">
+              <path d="M44 88 L44 114 L76 114 L76 88" fill="none" stroke="var(--text-muted)" stroke-width="2"></path>
+              <path d="M41 54 C41 80, 48 92, 60 92 C72 92, 79 80, 79 54" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="2"></path>
+              <path d="M33 52 C28 30, 42 14, 60 14 C78 14, 92 30, 87 52 L93 80 L83 75 L87 100 L74 90 L77 106 L60 98 L43 106 L46 90 L33 100 L37 75 L27 80 Z" fill="var(--mint-bg)" stroke="var(--sage)" stroke-width="2" stroke-linejoin="round"></path>
+              <path d="M39 44 Q50 60 58 40 Q68 60 81 44" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round"></path>
+              <line x1="60" y1="22" x2="60" y2="6" stroke="var(--sage)" stroke-width="2"></line>
+              <polygon points="56,10 64,10 60,3" fill="var(--sage)"></polygon>
+              <text x="60" y="125" text-anchor="middle" fill="var(--text-muted)" font-size="8" font-weight="700">WOLFCUT / SHAG</text>
+            </svg>
+            <div style="flex:1; min-width:210px;">
+              <h3 class="section-title">Волосы: Волфкат / Шэг</h3>
+              <p class="text-xs text-muted mt-2">
+                В эти 30 дней <strong>не стрижёшься и не делаешь окантовку</strong>. Твоя связка уже дала волну — биозавивка не нужна.
+              </p>
+              <div class="row-wrap mt-2">
+                <span class="pill">Шампунь 1 раз в 2 дня</span>
+                <span class="pill">Elseve на концы</span>
+                <span class="pill">Соль + фен корни вверх</span>
+                <span class="pill pill-amber">Ср: маска 10 мин</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Barber CZ Instructions -->
+          <div class="card-soft" style="margin-top:6px;">
+            <div class="row-between" style="flex-wrap:wrap; margin-bottom:10px;">
+              <div>
+                <div class="fw-800 text-sm">ТЗ парикмахеру (на чешском)</div>
+                <div class="text-xs text-terra">Не ходи в барбершоп с машинкой! Выбери унисекс / корейский салон.</div>
+              </div>
+              <div class="segmented" style="min-width:190px;">
+                <button class="seg-btn active" id="barb-btn-1" onclick="setBarberVisit(1)">Визит 1 (янв)</button>
+                <button class="seg-btn" id="barb-btn-2" onclick="setBarberVisit(2)">Визит 2 (март)</button>
+              </div>
+            </div>
+            <p class="text-xs text-muted" id="barber-ru-note"></p>
+            <div id="barber-cz-box" class="card" style="padding:12px; font-size:12.5px; font-weight:600; margin:10px 0; background:var(--surface);"></div>
+            <button class="btn btn-primary btn-sm" onclick="copyBarberCz()">📋 Скопировать ТЗ на чешском</button>
+          </div>
+        </div>
+
+        <!-- Style 170cm Cheat Sheet -->
+        <div class="card">
+          <h3 class="section-title" style="margin-bottom:10px;">Стиль под рост 170 см (+3–5 см визуально)</h3>
+          <div class="grid-auto">
+            <div class="card-soft">
+              <div class="fw-800 text-sm text-sage">✓ Укороченный верх</div>
+              <p class="text-xs text-muted mt-2">Бомберы, куртки и кроп-худи до линии пояса визуально удлиняют ноги.</p>
+            </div>
+            <div class="card-soft">
+              <div class="fw-800 text-sm text-terra">✕ Без дутых жилеток на худи</div>
+              <p class="text-xs text-muted mt-2">Объёмная дутая жилетка поверх худи «съедает» рост и делает верх квадратным.</p>
+            </div>
+            <div class="card-soft">
+              <div class="fw-800 text-sm text-sage">✓ Прямые брюки + монохром</div>
+              <p class="text-xs text-muted mt-2">Прямой крой (straight) в тон обуви создаёт чистую вертикаль без разрезания роста.</p>
+            </div>
+            <div class="card-soft">
+              <div class="fw-800 text-sm text-sage">✓ Плотные футболки 240+ gsm</div>
+              <p class="text-xs text-muted mt-2">Держат форму плеч, подчёркивают твой V-силуэт и образ артиста.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 4.2: STAGE 0 & 8 IRON RULES -->
+      <div id="plan-panel-rules" class="stack" style="display:none;">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h3 class="section-title">Этап 0: Зачистка до старта</h3>
+              <p class="section-sub">Сделай до утра 30 ноября — перестрой среду, чтобы не тратить силу воли.</p>
+            </div>
+            <span class="pill pill-amber" id="stage0-count">0 / 5</span>
+          </div>
+          <div id="stage0-list" class="stack-sm"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title" style="margin-bottom:12px;">8 железных правил протокола</h3>
+          <div id="iron-rules-list" class="grid-auto"></div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 4.3: 30-DAY CALENDAR & TIKTOK ARTIST QUEST -->
+      <div id="plan-panel-cal" class="stack" style="display:none;">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h3 class="section-title">Карта: 30 ноября — 30 декабря 2026</h3>
+              <p class="section-sub">Нажми на любой день, чтобы посмотреть задачи или перейти к нему.</p>
+            </div>
+            <div class="row-wrap text-xs text-muted">
+              <span>🏋️ Зал/Дом</span><span>💼 Работа</span><span>🛒 Lidl</span><span>📷 Фото</span>
+            </div>
+          </div>
+          <div class="cal-weekdays">
+            <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+          <div id="cal-preview" class="card-soft mt-3"></div>
+        </div>
+
+        <!-- 4-Week Artist TikTok Quest -->
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h3 class="section-title">🎵 4-недельный квест Артиста (TikTok)</h3>
+              <p class="section-sub">100+ незнакомцев уже оценили твою музыку — не прячь талант в стол.</p>
+            </div>
+            <span class="pill" id="tiktok-count">0 / 4</span>
+          </div>
+          <div id="tiktok-list" class="stack-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         TAB 5: ПРОГРЕСС И ФОТО
+         =============================================================== -->
+    <section id="tab-progress" class="tab-panel stack">
+      <div>
+        <h2 class="section-title" style="font-size:21px;">Прогресс и фото-дневник</h2>
+        <p class="section-sub">Цифры, характеристики, воскресные аудиты и визуальное сравнение «До / После».</p>
+      </div>
+
+      <!-- 1. Character Sheet (5 Health & Attractiveness Stats) -->
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title">Лист персонажа</h3>
+            <p class="section-sub" id="prog-rank-sub">Уровень 1 • Рейтинг 48 / 100 • Побеждено импульсов: 0</p>
+          </div>
+          <span class="pill pill-amber" id="prog-xp-pill">0 XP</span>
+        </div>
+        <div id="char-stats-bars" class="stack-sm"></div>
+      </div>
+
+      <!-- 2. 8 Achievement Badges -->
+      <div class="card">
+        <div class="section-head">
+          <h3 class="section-title">Достижения (8 бейджей)</h3>
+          <span class="pill" id="prog-badges-count">0 / 8</span>
+        </div>
+        <div id="prog-badges-grid" class="grid-4"></div>
+      </div>
+
+      <!-- 3. Live SVG Weight & Waist Chart -->
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title">График веса и талии</h3>
+            <p class="section-sub">Зелёный пунктир — целевой тренд 78.0 → 73.5 кг к 30 декабря.</p>
+          </div>
+          <span class="pill" id="chart-delta-pill">78.0 кг</span>
+        </div>
+        <div class="card-soft" style="padding:12px;">
+          <svg id="progress-svg" viewBox="0 0 360 155" style="width:100%; height:165px; overflow:visible;"></svg>
+        </div>
+        <div id="waist-pills-strip" class="row-wrap mt-2"></div>
+      </div>
+
+      <!-- 4. Sunday Audit (5 Numbers) -->
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title">📊 Воскресный аудит (5 цифр)</h3>
+            <p class="section-sub">Фиксируй раз в неделю вечером (6, 13, 20, 27 дек и 30 дек).</p>
+          </div>
+        </div>
+        <div class="grid-2" style="gap:8px;">
+          <select id="aud-week" class="input">
+            <option value="w1">Неделя 1 (Вс, 6 дек)</option>
+            <option value="w2">Неделя 2 (Вс, 13 дек)</option>
+            <option value="w3">Неделя 3 (Вс, 20 дек)</option>
+            <option value="w4">Неделя 4 (Вс, 27 дек)</option>
+            <option value="fin">Финал (Ср, 30 дек)</option>
+          </select>
+          <input type="number" step="0.1" id="aud-weight" class="input" placeholder="Средний вес (кг)">
+          <input type="number" step="0.5" id="aud-waist" class="input" placeholder="Талия утром (см)">
+          <input type="number" step="50" id="aud-spent" class="input" placeholder="Потрачено (Kč)">
+          <input type="number" min="0" max="7" id="aud-clean" class="input" placeholder="Чистых дней из 7">
+          <input type="text" id="aud-note" class="input" placeholder="Короткая заметка недели">
+        </div>
+        <button class="btn btn-primary btn-block mt-3" onclick="saveSundayAudit()">Сохранить аудит недели (+30 XP)</button>
+        <div id="audit-history-list" class="stack-sm mt-3"></div>
+      </div>
+
+      <!-- 5. Photo Diary (Before / After Slider) -->
+      <div class="card stack">
+        <div>
+          <h3 class="section-title">📷 Фото-дневник «ДО / ПОСЛЕ»</h3>
+          <p class="section-sub">Сжимаются автоматически в браузере (никто кроме тебя их не видит).</p>
+        </div>
+
+        <div id="photo-upload-grid" class="grid-3"></div>
+
+        <!-- Comparison Controls + Slider -->
+        <div class="card-soft stack-sm">
+          <div class="row-between" style="flex-wrap:wrap;">
+            <span class="fw-800 text-sm">Сравнение «До / После»</span>
+            <div class="row-wrap">
+              <select id="cmp-angle" class="input" style="width:auto; padding:6px 10px; font-size:12px;" onchange="renderCompareView()">
+                <option value="front">Анфас</option>
+                <option value="side">Профиль</option>
+              </select>
+              <select id="cmp-left" class="input" style="width:auto; padding:6px 10px; font-size:12px;" onchange="renderCompareView()">
+                <option value="start">До: 30 ноя</option>
+                <option value="mid">До: 15 дек</option>
+              </select>
+              <select id="cmp-right" class="input" style="width:auto; padding:6px 10px; font-size:12px;" onchange="renderCompareView()">
+                <option value="mid">После: 15 дек</option>
+                <option value="end" selected="">После: 30 дек</option>
+              </select>
+            </div>
+          </div>
+          <div id="cmp-stage" style="padding:8px 0;"></div>
+        </div>
+      </div>
+
+      <!-- 6. Backup & Data Safety -->
+      <div class="card">
+        <h3 class="section-title">💾 Бэкап данных</h3>
+        <p class="section-sub" style="margin-bottom:12px;">Делай экспорт JSON раз в неделю на Воскресном аудите, чтобы прогресс никогда не потерялся.</p>
+        <div class="grid-2">
+          <button class="btn btn-secondary" onclick="exportJson()">⬇ Экспорт JSON</button>
+          <label class="btn btn-outline" style="cursor:pointer;">
+            ⬆ Импорт JSON
+            <input type="file" accept="application/json" onchange="importJson(event)" style="display:none;">
+          </label>
+        </div>
+        <button id="wipe-data-btn" class="btn btn-outline btn-sm btn-block mt-3" style="color:var(--danger); border-color:var(--danger-border);" onclick="handleWipeClick()">
+          Сбросить весь прогресс к Дню 1
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================
+       FIXED BOTTOM NAVIGATION (5 TABS UNDER THUMB)
+       =================================================================== -->
+  <nav class="bottom-nav" aria-label="Основная навигация">
+    <div class="bottom-nav-inner">
+      <button class="nav-item active" id="nav-today" onclick="switchTab('today')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+        <span>Сегодня</span>
+      </button>
+      <button class="nav-item" id="nav-nutrition" onclick="switchTab('nutrition')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+        <span>Питание</span>
+      </button>
+      <button class="nav-item" id="nav-workouts" onclick="switchTab('workouts')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11"></path><path d="M6.5 17.5h11"></path><path d="M4 10v4"></path><path d="M20 10v4"></path><path d="M7 8v8"></path><path d="M17 8v8"></path><path d="M7 12h10"></path></svg>
+        <span>Тренировки</span>
+      </button>
+      <button class="nav-item" id="nav-plan" onclick="switchTab('plan')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path><path d="M9 15l2 2 4-4"></path></svg>
+        <span>Уход и План</span>
+      </button>
+      <button class="nav-item" id="nav-progress" onclick="switchTab('progress')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+        <span>Прогресс</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================================================================
+       MODAL 1: SOS-SHIELD (КРАСНАЯ ЗОНА 20:00–23:30)
+       =================================================================== -->
+  <div id="sos-modal" class="modal-backdrop" onclick="if(event.target===this) closeSosModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <div class="text-xs fw-800 text-terra" style="text-transform:uppercase;">Красная зона • 20:00–23:30</div>
+          <h3 class="section-title">🛡️ SOS-Щит от срыва</h3>
+        </div>
+        <button class="modal-close" onclick="closeSosModal()" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- 4-7-8 Breathing Trainer -->
+        <div class="breath-stage">
+          <div class="text-xs fw-700 text-sage">Дыхание 4–7–8 (успокаивает нервную систему за 60 сек)</div>
+          <div id="breath-ring" class="breath-ring">
+            <div id="breath-phase" class="fw-800 text-sm" style="color:var(--emerald);">Нажми старт</div>
+            <div id="breath-sec" class="font-head fw-800" style="font-size:26px; color:var(--emerald);">4–7–8</div>
+          </div>
+          <button id="breath-btn" class="btn btn-primary btn-sm" onclick="toggleBreathing()">▶ Запустить дыхание</button>
+        </div>
+
+        <!-- 15-Minute Craving Wave Timer -->
+        <div class="card-soft" style="text-align:center;">
+          <div class="text-xs text-muted">Волна тяги физиологически спадает через 15 минут. Не решай ничего, пока идёт таймер.</div>
+          <div id="sos-timer-val" class="font-head fw-800" style="font-size:36px; color:var(--terra); margin:6px 0;">15:00</div>
+          <div class="bar-track" style="margin-bottom:12px;">
+            <div id="sos-timer-bar" class="bar-fill bar-fill-terra" style="width:100%;"></div>
+          </div>
+          <div class="row-wrap" style="justify-content:center;">
+            <button id="sos-timer-btn" class="btn btn-terra btn-sm" onclick="toggleSosTimer()">▶ Старт 15 мин</button>
+            <button class="btn btn-outline btn-sm" onclick="resetSosTimer()">↺ Сброс</button>
+          </div>
+        </div>
+
+        <!-- 3 Instant Exit Scenarios -->
+        <div class="stack-sm">
+          <div class="text-xs fw-800 text-muted" style="text-transform:uppercase;">Выбери 1 выход прямо сейчас (уйди из комнаты):</div>
+          <div class="card-soft text-sm"><strong>🚶 Уйти на 40-мин прогулку + демки</strong> — добьёшь шаги и проветришь голову.</div>
+          <div class="card-soft text-sm"><strong>🎧 Закрыться сводить трек</strong> — замени пустой дофамин травы живым дофамином музыки.</div>
+          <div class="card-soft text-sm"><strong>🍵 Горячий чай + почистить зубы</strong> — мятная паста закрывает кухню для мозга.</div>
+        </div>
+
+        <!-- Copyable Phrase for Roommates -->
+        <div class="card-amber">
+          <div class="row-between" style="margin-bottom:4px;">
+            <span class="text-xs fw-800 text-amber">Фраза для соседей</span>
+            <button class="text-xs fw-700 text-sage" style="text-decoration:underline;" onclick="copyPlainText('Парни, я на 30 дней в сухой режим под форму и музыку. Вообще не курю и не ем мусор — пожалуйста, не предлагайте.', 'Фраза скопирована')">Копировать</button>
+          </div>
+          <div class="text-xs" style="font-style:italic;">«Парни, я на 30 дней в сухой режим под форму и музыку. Вообще не курю и не ем мусор — пожалуйста, не предлагайте.»</div>
+        </div>
+
+        <!-- Victory Button -->
+        <button class="btn btn-primary btn-block" style="padding:14px;" onclick="claimImpulseVictory()">
+          ✅ Я устоял! Закрыть волну (+50 XP)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODAL 2: INSTALL ON PHONE / DOWNLOAD OFFLINE HTML
+       =================================================================== -->
+  <div id="install-modal" class="modal-backdrop" onclick="if(event.target===this) closeInstallModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <div class="text-xs fw-800 text-sage" style="text-transform:uppercase;">Удобный доступ в 1 касание</div>
+          <h3 class="section-title">📲 Установить на телефон</h3>
+        </div>
+        <button class="modal-close" onclick="closeInstallModal()" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Direct Offline Download -->
+        <div class="card-mint stack-sm">
+          <div class="fw-800 text-sm" style="color:var(--emerald);">Скачать как автономный файл-приложение</div>
+          <p class="text-xs text-muted">
+            Файл <strong>protocol30.html</strong> работает полностью оффлайн без интернета и сохраняет твой прогресс прямо в телефоне.
+          </p>
+          <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; cursor:pointer;">
+            <input type="checkbox" id="embed-state-check" checked="" style="width:16px; height:16px; accent-color:var(--sage);">
+            <span>Вшить мой текущий прогресс внутрь скачанного файла</span>
+          </label>
+          <button class="btn btn-primary btn-block" onclick="downloadStandaloneApp()">
+            ⬇️ Скачать приложение на телефон (protocol30.html)
+          </button>
+        </div>
+
+        <!-- Step-by-Step iPhone & Android -->
+        <div class="card-soft stack-sm">
+          <div class="fw-800 text-sm">🍎 iPhone (Safari + «Файлы» / «Команды»)</div>
+          <ol class="text-xs text-muted" style="margin:0; padding-left:18px; line-height:1.6;">
+            <li>Если открыл по ссылке в Safari: нажми <strong>«Поделиться» (↑)</strong> → <strong>«На экран „Домой“»</strong>.</li>
+            <li>Если скачал файл <strong>protocol30.html</strong>: сохрани его в приложении «Файлы» → «На iPhone». Чтобы открывать в 1 тап с рабочего стола, создай в стандартном приложении <strong>«Команды» (Shortcuts)</strong> действие <em>«Открыть файл»</em> → выбери <em>protocol30.html</em> → «На экран „Домой“».</li>
+          </ol>
+        </div>
+
+        <div class="card-soft stack-sm">
+          <div class="fw-800 text-sm">🤖 Android (Chrome)</div>
+          <ol class="text-xs text-muted" style="margin:0; padding-left:18px; line-height:1.6;">
+            <li>Если открыл в Chrome по ссылке: нажми меню <strong>«⋮»</strong> → <strong>«Добавить на главный экран»</strong> (откроется как отдельное приложение без панели браузера).</li>
+            <li>Если скачал <strong>protocol30.html</strong>: открой через «Файлы» с помощью Chrome и добавь страницу в закладки или на главный экран.</li>
+          </ol>
+        </div>
+
+        <div class="card-amber text-xs" style="line-height:1.5;">
+          <strong>💡 Совет по сохранности:</strong> раз в неделю во время Воскресного аудита (вкладка «Прогресс») нажимай <strong>«Экспорт JSON»</strong> — так твои данные, веса и фото всегда будут в безопасности.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       EMBEDDED SEED SLOT (USED WHEN DOWNLOADING WITH PROGRESS)
+       =================================================================== -->
+  <script id="p30-seed-script">window.__P30_EMBEDDED_STATE__ = {"theme":"light","activeTab":"today","selectedDay":1,"nutritionSub":"builder","mealDayMode":"study","lidlTrip":1,"tariff":"optimum","workoutMode":"gym","workoutDay":"mon","planSub":"care","skinTab":"am","barberVisit":1,"calSelectedDay":1,"meals":{"breakfast":"b1","lunch":"l1","snack":"s1","dinner":"d1"},"days":{"1":{"waterMl":0,"steps":0,"clean":false,"quests":{}}},"stage0":{},"lidlChecks":{},"starterChecks":{},"walletSpent":0,"workoutLogs":{},"tiktok":{},"impulsesWon":0,"weights":[{"date":"30 ноя","dayNum":1,"val":78}],"audits":[],"photos":{"start":{"front":null,"side":null},"mid":{"front":null,"side":null},"end":{"front":null,"side":null}}};</script>
+
+  <!-- ===================================================================
+       APPLICATION LOGIC (ZERO EXTERNAL JS DEPENDENCIES)
+       =================================================================== -->
+  <script>
+    /* =====================================================================
+       1. CONSTANTS, TIMELINE (30 NOV – 30 DEC 2026) & DATA
+       ===================================================================== */
+    const STORAGE_KEY = 'protocol30_fresh_start_v2';
+
+    // Exact 31-day calendar: Mon Nov 30, 2026 -> Wed Dec 30, 2026
+    const TIMELINE = (() => {
+      const wdNames = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+      const days = [];
+      const start = new Date(2026, 10, 30); // Nov 30, 2026 = Monday
+      const wkKeys = { 1: 'mon', 2: 'tue', 3: 'wed', 4: 'thu' };
+      const wkNames = {
+        1: 'Верх А (ширина спины + дельты)',
+        2: 'Низ А + Кор (узкая талия)',
+        3: 'Верх Б (плечи + верх груди)',
+        4: 'Низ Б + Добивка дельт',
+      };
+      for (let i = 0; i < 31; i++) {
+        const dt = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+        const wd = dt.getDay(); // 0=Sun..6=Sat
+        const dayNum = i + 1;
+        const isFinal = dayNum === 31;
+        const monthShort = dt.getMonth() === 10 ? 'ноя' : 'дек';
+        const isWork = wd === 5 || wd === 6 || wd === 0;
+        const isTrain = wd >= 1 && wd <= 4 && !isFinal;
+        days.push({
+          dayNum,
+          isFinal,
+          iso: `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`,
+          dateLabel: `${dt.getDate()} ${monthShort}`,
+          wd,
+          wdName: wdNames[wd],
+          isWork,
+          isTrain,
+          wkKey: isTrain ? wkKeys[wd] : 'wknd',
+          wkTitle: isTrain ? wkNames[wd] : (isFinal ? 'Финал: замеры, фото и итоги' : 'Работа + 10–12k шагов'),
+          isLidl1: wd === 0 || dayNum === 1,
+          isLidl2: wd === 4,
+          isShave: dayNum % 2 === 1,
+          isPillow: dayNum === 1 || dayNum % 3 === 0,
+          isMask: wd === 3,
+          isPhoto: dayNum === 1 || dayNum === 16 || dayNum === 31, // Nov 30, Dec 15, Dec 30
+          isAudit: wd === 0 || isFinal,
+          azelaicTonight: dayNum > 14 || dayNum % 2 === 1,
+        });
+      }
+      return days;
+    })();
+
+    const STAGE0_ITEMS = [
+      { id: 's0_1', title: 'Убрать траву, гриндер, чипсы и сладкое из комнаты', sub: 'Нет перед глазами — не тратишь силу воли вечером.' },
+      { id: 's0_2', title: 'Удалить Wolt, Bolt Food и Foodora на 30 дней', sub: 'Ноль импульсивных ночных заказов.' },
+      { id: 's0_3', title: 'Убрать Mixa Urea Cica Repair+ с полки для лица', sub: 'Оставить строго для тела и рук.' },
+      { id: 's0_4', title: 'Обозначить границу соседям (1 спокойный разговор)', sub: '«30 дней сухой режим под форму и музыку — не предлагайте».' },
+      { id: 's0_5', title: 'Выделить отдельный бюджет 1 800 Kč на неделю еды', sub: 'Отдельная карта (Revolut/счёт) или конверт с наличкой.' },
+    ];
+
+    const IRON_RULES = [
+      { num: '01', title: '0 травы ровно 30 дней', desc: 'ТГК физиологически отключает сытость и срывает дефицит. Дни 3–7 — пик перестройки дофамина, к 10-му дню голова становится ясной.' },
+      { num: '02', title: '1 850 ккал | 150 г Б | 55 г Ж', desc: 'Мясо и крупы взвешиваем сырыми. Жиры не опускаем ниже 50 г, чтобы сохранять энергию, гормоны и чистую кожу.' },
+      { num: '03', title: 'Анти-отёк: вода до 19:30', desc: '2.75 л воды днём, без солёного и соевого после 18:00. Ужин до 20:00, затем мятная паста — сигнал «кухня закрыта».' },
+      { num: '04', title: '2 похода в Lidl в неделю', desc: 'Вс/Пн и Чт 18:00 — строго сытым и по списку. В večerka и пекарни вход закрыт.' },
+      { num: '05', title: 'Запрет на бег по 10 км/день', desc: 'Ежедневный бег при 78 кг на дефиците бьёт по коленям и задирает кортизол (лицо заливает водой). Ходьба 10–12k + 4 силовые сушат быстрее.' },
+      { num: '06', title: 'Сон 7.5–8 ч до 23:30', desc: 'Недосып повышает голод и даёт мешки под глазами. Телефон на зарядке в другом углу комнаты.' },
+      { num: '07', title: 'Чистое лицо и гладкое бритьё', desc: 'Прыщи не давим (тёмные пятна держатся 2–3 мес). Наволочка раз в 3 дня, бритьё по росту каждые 2 дня.' },
+      { num: '08', title: 'Оступился ≠ всё пропало', desc: 'Один сбой не обнуляет месяц. Запрещено себя гнобить и уходить в 3-дневный срыв — просто вернись в план со следующего приёма пищи.' },
+    ];
+
+    const MEAL_DATA = {
+      breakfast: {
+        title: '1. Завтрак',
+        hint: 'Дома за 3–7 минут',
+        options: [
+          { id: 'b1', name: 'Омлет с ветчиной 95%', desc: '3 яйца + 100 г Šunka 95% + 60 г Žitný chléb + огурец/томат', kcal: 485, p: 41, f: 18, c: 32 },
+          { id: 'b2', name: 'Творог Pilos + овсянка (3 мин)', desc: '250 г Tvaroh odtučněný + 50 г овсянки + банан + 20 г Alesto орехов + корица', kcal: 565, p: 42, f: 14, c: 66 },
+          { id: 'b3', name: 'Коттедж + яйца + ржаной', desc: '2 яйца + 2 белка + 150 г Pilos Cottage + 60 г ржаного хлеба + томат', kcal: 470, p: 43, f: 15, c: 36 },
+          { id: 'b4', name: 'Овсяноблин с яблоком', desc: '60 г овсянки + 1 яйцо + 200 г Tvaroh 0% + 1 яблоко + корица', kcal: 505, p: 39, f: 10, c: 63 },
+          { id: 'b5', name: 'Белковый сэндвич (быстрый)', desc: '80 г Žitný chléb + 120 г Šunka 95% + 2 варёных яйца + перец/огурец', kcal: 465, p: 42, f: 14, c: 41 },
+        ],
+      },
+      lunch: {
+        title: '2. Обед / Контейнер №1 (микроволновка)',
+        hint: 'Вес мяса и круп указан в сыром виде',
+        options: [
+          { id: 'l1', name: 'Курица + рис басмати + брокколи', desc: '200 г Kuřecí prsa + 80 г риса басмати + 150 г брокколи + 10 г олив. масла', kcal: 620, p: 50, f: 13, c: 70 },
+          { id: 'l2', name: 'Индейка + картофель (Анти-отёк)', desc: '200 г Krůtí prsa + 320 г запечённого картофеля (калий) + овощи + 10 г масла', kcal: 610, p: 49, f: 12, c: 72 },
+          { id: 'l3', name: 'Индейка + гречка + овощи', desc: '200 г Krůtí prsa + 80 г гречки + 150 г тушёной смеси + 10 г масла', kcal: 615, p: 51, f: 13, c: 67 },
+          { id: 'l4', name: 'Паста с тунцом (10 мин)', desc: '80 г ц/з пасты + 160 г тунца в собств. соку + томатная пассата + 10 г масла', kcal: 585, p: 46, f: 12, c: 68 },
+          { id: 'l5', name: 'Тёплая тортилья с курицей (на смену)', desc: '200 г курицы + 2 ц/з тортильи + 2 ст.л. Skyr + овощи + специи', kcal: 610, p: 52, f: 11, c: 69 },
+        ],
+      },
+      snack: {
+        title: '3. Перекус',
+        hint: 'До тренировки или днём на работе (без готовки)',
+        options: [
+          { id: 's1', name: 'Pilos Skyr + банан', desc: '150 г Pilos Skyr natur + 1 средний банан', kcal: 200, p: 17, f: 0, c: 33 },
+          { id: 's2', name: 'Pilos Skyr + яблоко/ягоды', desc: '150 г Pilos Skyr natur + 1 яблоко (или 100 г ягод)', kcal: 175, p: 16, f: 0, c: 25 },
+          { id: 's3', name: 'Pilos Cottage + овощи', desc: '200 г Pilos Cottage cheese + свежий огурец / болгарский перец', kcal: 195, p: 24, f: 8, c: 7 },
+          { id: 's4', name: 'Творог + 15 г орехов', desc: '150 г Pilos Tvaroh 0% + 15 г несолёных орехов Alesto + корица', kcal: 195, p: 21, f: 8, c: 9 },
+        ],
+      },
+      dinner: {
+        title: '4. Ужин до 20:00 / Контейнер №2',
+        hint: 'Строго минимум соли и без соевого соуса (против утренних отёков)',
+        options: [
+          { id: 'd1', name: 'Курица + запечённый картофель', desc: '180 г филе + 250 г картофеля (выводит воду) + овощи + 15 г орехов', kcal: 540, p: 46, f: 15, c: 50 },
+          { id: 'd2', name: 'Лосось / скумбрия (Омега-3 для кожи)', desc: '170 г запечённого лосося + 60 г риса + свежий салат без соли', kcal: 560, p: 39, f: 22, c: 48 },
+          { id: 'd3', name: 'Тёплый ролл на работе', desc: '180 г курицы + 1 ц/з тортилья + 2 ст.л. Skyr + огурец/перец + 15 г орехов', kcal: 525, p: 47, f: 14, c: 46 },
+          { id: 'd4', name: 'Индейка + рис + огурец', desc: '180 г индейки + 60 г риса басмати + свежий салат + 10 г олив. масла', kcal: 515, p: 44, f: 12, c: 54 },
+          { id: 'd5', name: 'Лёгкий творог с ягодами', desc: '250 г Pilos Tvaroh 0% + 100 г ягод + 25 г орехов Alesto + корица', kcal: 440, p: 47, f: 14, c: 26 },
+        ],
+      },
+    };
+
+    const LIDL_LISTS = {
+      1: [
+        { id: 'l1_ch', name: 'Kuřecí / Krůtí prsa (филе курицы/индейки) — 1,5 кг', price: 280 },
+        { id: 'l1_eg', name: 'Яйца (M) — 20 шт (хватит на всю неделю)', price: 120 },
+        { id: 'l1_hm', name: 'Šunka nejvyšší jakosti 95% мяса — 400 г', price: 130 },
+        { id: 'l1_tv', name: 'Pilos Tvaroh odtučněný (250 г) — 1–2 пачки', price: 35 },
+        { id: 'l1_sk', name: 'Pilos Skyr natur (150 г) — 4 шт', price: 88 },
+        { id: 'l1_gr', name: 'Рис басмати 1 кг + Овсянка 500 г (на 2 недели)', price: 55 },
+        { id: 'l1_br', name: 'Картофель 1 кг + Žitný chléb (ржаной хлеб)', price: 55 },
+        { id: 'l1_vg', name: 'Огурцы (2), томаты 500 г, замороженная брокколи', price: 95 },
+        { id: 'l1_fr', name: 'Бананы — 4 шт', price: 32 },
+        { id: 'l1_nt', name: 'Alesto несолёные орехи 200 г (на всю неделю)', price: 75 },
+      ],
+      2: [
+        { id: 'l2_ch', name: 'Kuřecí / Krůtí prsa 1,2 кг (или 800 г филе + 350 г лосося)', price: 245 },
+        { id: 'l2_tv', name: 'Pilos Tvaroh odtučněný (250 г) — 3 пачки (завтраки Пт–Вс)', price: 75 },
+        { id: 'l2_sk', name: 'Pilos Skyr natur (150 г) — 3 шт (перекус на смену)', price: 67 },
+        { id: 'l2_cb', name: 'Картофель 1 кг + цельнозерновые тортильи (по желанию)', price: 60 },
+        { id: 'l2_vg', name: 'Огурцы (2), болгарский перец (2), заморож. овощная смесь', price: 95 },
+        { id: 'l2_fr', name: 'Бананы (3) + Яблоки (3)', price: 63 },
+        { id: 'l2_ct', name: 'Pilos Cottage cheese / замороженные ягоды (опция)', price: 55 },
+      ],
+    };
+
+    const STARTER_STORES = [
+      {
+        store: 'PEPCO / Action / IKEA',
+        items: [
+          { id: 'st_box', name: '6 контейнеров 700–1000 мл для микроволновки', opt: 240, eco: 190 },
+          { id: 'st_scl', name: 'Кухонные весы (если нет)', opt: 160, eco: 140 },
+          { id: 'st_btl', name: 'Бутылка для воды 1 л', opt: 80, eco: 60 },
+        ],
+      },
+      {
+        store: 'dm дрогерия (база для кожи и волос)',
+        items: [
+          { id: 'st_wsh', name: 'Balea med Ultra Sensitive čisticí pleťový gel', opt: 99, eco: 86 },
+          { id: 'st_crm', name: 'Balea med krém na ochranu kožní bariéry', opt: 109, eco: 109 },
+          { id: 'st_shv', name: 'Balea MEN gel na holení Ultra Sensitive', opt: 53, eco: 53 },
+          { id: 'st_ptc', name: 'Balea hydrokoloidní náplasti (патчи от прыщей)', opt: 60, eco: 60 },
+          { id: 'st_twl', name: 'Одноразовые бумажные полотенца (2 рулона)', opt: 75, eco: 55 },
+          { id: 'st_msk', name: 'Питательная маска для волос (раз в нед от соли)', opt: 120, eco: 85 },
+        ],
+      },
+      {
+        store: 'dm / Rossmann — Защита SPF 50+',
+        items: [
+          { id: 'st_spf', name: 'Garnier BHA + Niacinamid SPF 50+ (Опт) / ISANA Anti-UV SPF 50 (Эко)', opt: 230, eco: 129 },
+        ],
+      },
+      {
+        store: 'Аптека Dr.Max / Benu (или Rossmann)',
+        items: [
+          { id: 'st_azl', name: 'Skinoren 20% krém без рецепта (Опт) / Nerds 10% Azelaic (Эко)', opt: 425, eco: 269 },
+        ],
+      },
+      {
+        store: 'Lidl — база на весь месяц',
+        items: [
+          { id: 'st_oil', name: 'Оливковое масло Extra Virgin 500 мл', opt: 140, eco: 115 },
+          { id: 'st_spc', name: 'Специи: паприка, чесночный порошок, перец, корица', opt: 60, eco: 45 },
+          { id: 'st_tea', name: 'Травяной/зелёный чай (3 пачки) + жвачка без сахара', opt: 110, eco: 85 },
+        ],
+      },
+    ];
+
+    const WORKOUTS = {
+      gym: {
+        mon: {
+          label: 'Пн • Верх А',
+          focus: 'Ширина спины + средние и задние дельты (В зале)',
+          exercises: [
+            { id: 'gm1', name: 'Подтягивания широким хватом / тяга верхнего блока широко', sets: 4, reps: '8–10', rest: 120, tip: 'Тяни локтями вниз к корпусу, сводя лопатки. Не раскачивайся.' },
+            { id: 'gm2', name: 'Жим гантелей на наклонной скамье 30°', sets: 3, reps: '8–10', rest: 120, tip: 'Верх груди создаёт мощную полку в футболке. Локти под 45°.' },
+            { id: 'gm3', name: 'Тяга горизонтального блока к поясу (узкий хват)', sets: 3, reps: '10–12', rest: 90, tip: 'Держи спину прямой, пауза 1 сек в точке сжатия лопаток.' },
+            { id: 'gm4', name: 'Отведения одной рукой в кроссовере (средняя дельта)', sets: 4, reps: '12–15', rest: 60, tip: 'Трос на уровне запястья. Поднимай руку чуть вперёд (в плоскости лопатки).' },
+            { id: 'gm5', name: 'Face Pulls — тяга каната ко лбу', sets: 4, reps: '15–20', rest: 60, tip: 'Разводи кисти шире локтей — включает задние дельты и выпрямляет осанку.' },
+            { id: 'gm6', name: 'Сгибания на бицепс «молотки»', sets: 3, reps: '10–12', rest: 60, tip: 'Локти прижаты, без раскачки спиной.' },
+          ],
+        },
+        tue: {
+          label: 'Вт • Низ А + Кор',
+          focus: 'Ноги + узкая сильная талия (В зале)',
+          exercises: [
+            { id: 'gt1', name: 'Румынская тяга с гантелями/штангой', sets: 3, reps: '8–10', rest: 120, tip: 'Отводи таз назад с прямой спиной до растяжения задней поверхности бедра.' },
+            { id: 'gt2', name: 'Жим ногами или болгарские выпады', sets: 3, reps: '10–12', rest: 120, tip: 'В жиме стопы чуть выше центра платформы, колени не сводить внутрь.' },
+            { id: 'gt3', name: 'Сгибания ног в тренажёре', sets: 3, reps: '12–15', rest: 90, tip: 'Медленное опускание 2–3 секунды.' },
+            { id: 'gt4', name: 'Подъёмы на носки стоя', sets: 3, reps: '15', rest: 60, tip: 'Пауза 1 сек в верхней и нижней точке.' },
+            { id: 'gt5', name: 'Скручивания на пресс в верхнем блоке + Вакуум 3×30с', sets: 3, reps: '12–15', rest: 60, tip: 'Скручивай именно грудной отдел к тазу. Без боковых наклонов!' },
+          ],
+        },
+        wed: {
+          label: 'Ср • Верх Б',
+          focus: 'Дельты + верх груди/спины (В зале)',
+          exercises: [
+            { id: 'gw1', name: 'Жим гантелей сидя (угол спинки 80°)', sets: 3, reps: '8–10', rest: 120, tip: 'Не выгибай поясницу, опускай гантели до уровня ушей.' },
+            { id: 'gw2', name: 'Тяга верхнего блока узким обратным хватом', sets: 3, reps: '10–12', rest: 90, tip: 'Отлично включает низ широчайших для V-клина.' },
+            { id: 'gw3', name: 'Сведения в «Бабочке» (Pec Deck) / брусья с наклоном', sets: 3, reps: '10–12', rest: 90, tip: 'Контролируемое растяжение грудных.' },
+            { id: 'gw4', name: 'Махи гантелями в стороны сидя', sets: 4, reps: '15–20', rest: 60, tip: 'Строго без раскачки! Не задирай плечи к ушам (не включай трапеции).' },
+            { id: 'gw5', name: 'Обратная «Бабочка» (Reverse Pec Deck)', sets: 4, reps: '15', rest: 60, tip: 'Руки почти прямые, уводи назад за счёт задней дельты.' },
+            { id: 'gw6', name: 'Разгибания на трицепс с канатом из-за головы', sets: 3, reps: '12–15', rest: 60, tip: 'Растягивает длинную головку трицепса.' },
+          ],
+        },
+        thu: {
+          label: 'Чт • Низ Б + Плечи',
+          focus: 'Ноги + добивка дельт + жиросжигание (В зале)',
+          exercises: [
+            { id: 'gth1', name: 'Гакк-приседания или гоблет-присед', sets: 3, reps: '10–12', rest: 120, tip: 'Глубина до параллели, спина нейтральна.' },
+            { id: 'gth2', name: 'Гиперэкстензия (акцент на ягодицы/бицепс бедра)', sets: 3, reps: '15', rest: 60, tip: 'Не переразгибай поясницу наверху.' },
+            { id: 'gth3', name: 'Отведения на среднюю дельту в тренажёре/кроссовере', sets: 4, reps: '15', rest: 60, tip: 'Добивка ширины плеч в чистой технике.' },
+            { id: 'gth4', name: 'Планка (подкрученный таз)', sets: 3, reps: '60 сек', rest: 60, tip: 'Напрягай пресс и ягодицы, не проваливай поясницу.' },
+            { id: 'gth5', name: 'Ходьба на дорожке в горку (уклон 9%, 4.5–5 км/ч)', sets: 1, reps: '20–25 мин', rest: 60, tip: 'Идеальный жиросжигатель без скачка кортизола и нагрузки на колени.' },
+          ],
+        },
+      },
+      home: {
+        mon: {
+          label: 'Пн • Верх А (Дом/Улица)',
+          focus: 'Ширина спины + средние и задние дельты (БЕЗ ЗАЛА)',
+          exercises: [
+            { id: 'hm1', name: 'Подтягивания широким хватом на турнике (или тяга нагруженного рюкзака в наклоне)', sets: 4, reps: '8–12', rest: 120, tip: 'Нет турника? Набей рюкзак книгами/бутылками (10–15 кг) и тяни в наклоне к поясу.' },
+            { id: 'hm2', name: 'Отжимания с ногами на возвышении (кровать/скамья)', sets: 3, reps: '10–15', rest: 90, tip: 'Идеальная замена наклонного жима на верх груди. Корпус ровный.' },
+            { id: 'hm3', name: 'Тяга рюкзака к поясу одной рукой с упором в кровать', sets: 3, reps: '12 на руку', rest: 90, tip: 'Тяни локоть вдоль корпуса к бедру, пауза 1 сек наверху.' },
+            { id: 'hm4', name: 'Разведения в стороны с бутылками воды 1.5–2 л (или рюкзаком)', sets: 4, reps: '15–20', rest: 60, tip: 'Делай медленно (2 сек вверх, 3 сек вниз) без раскачки — жжение в средней дельте гарантировано.' },
+            { id: 'hm5', name: 'Обратные «ангелы» лёжа на животе / разведения в наклоне с бутылками', sets: 4, reps: '15–20', rest: 60, tip: 'Своди лопатки, плечи держи далеко от ушей — укрепляет осанку и заднюю дельту.' },
+            { id: 'hm6', name: 'Сгибания рюкзака на бицепс («молотки» через полотенце)', sets: 3, reps: '12', rest: 60, tip: 'Продень полотенце через лямку рюкзака, держи нейтральным хватом.' },
+          ],
+        },
+        tue: {
+          label: 'Вт • Низ А + Кор (Дом)',
+          focus: 'Ноги + узкая талия (БЕЗ ЗАЛА)',
+          exercises: [
+            { id: 'ht1', name: 'Румынская тяга на одной ноге с рюкзаком', sets: 3, reps: '10–12 на ногу', rest: 90, tip: 'Спина прямая, отводи свободную ногу назад, чувствуй растяжение бицепса бедра.' },
+            { id: 'ht2', name: 'Болгарские выпады с опорой задней ноги на кровать/стул', sets: 3, reps: '10–12 на ногу', rest: 90, tip: 'С рюкзаком на спине работает мощнее любого тренажёра.' },
+            { id: 'ht3', name: 'Ягодичный мостик на одной ноге (лёжа на полу)', sets: 3, reps: '15 на ногу', rest: 60, tip: 'Пауза 2 секунды в верхней точке.' },
+            { id: 'ht4', name: 'Подъёмы на носки стоя на пороге/ступеньке', sets: 3, reps: '20', rest: 60, tip: 'Максимальное опускание пятки вниз для растяжения икр.' },
+            { id: 'ht5', name: 'Скручивания / «Мёртвый жук» + Вакуум живота 3×30с', sets: 3, reps: '15', rest: 60, tip: 'В «мёртвом жуке» поясница намертво прижата к полу.' },
+          ],
+        },
+        wed: {
+          label: 'Ср • Верх Б (Дом/Улица)',
+          focus: 'Плечи и верх груди (БЕЗ ЗАЛА)',
+          exercises: [
+            { id: 'hw1', name: 'Отжимания «Домиком» (Pike Push-ups — акцент на плечи)', sets: 3, reps: '8–12', rest: 120, tip: 'Таз высоко вверх (тело буквой Л), опускай макушку перед линией ладоней.' },
+            { id: 'hw2', name: 'Подтягивания узким обратным хватом (или тяга рюкзака обратным хватом)', sets: 3, reps: '10–12', rest: 90, tip: 'Ладони к себе — мощно грузит широчайшие и бицепс.' },
+            { id: 'hw3', name: 'Глубокие отжимания с паузой 2 сек внизу (или уличные брусья)', sets: 3, reps: '12–15', rest: 90, tip: 'Для большей нагрузки надень рюкзак на спину.' },
+            { id: 'hw4', name: 'Медленные / изометрические махи в стороны с бутылками', sets: 4, reps: '15–20', rest: 60, tip: 'Удерживай паузу 1 сек на уровне плеч в каждом повторе.' },
+            { id: 'hw5', name: 'Задняя дельта в наклоне с бутылками (разведения через стороны)', sets: 4, reps: '18', rest: 60, tip: 'Корпус почти параллелен полу, локти мягкие.' },
+            { id: 'hw6', name: 'Алмазные отжимания (или обратные отжимания от дивана)', sets: 3, reps: '12–15', rest: 60, tip: 'Локти уводи назад, а не в стороны — чистый трицепс.' },
+          ],
+        },
+        thu: {
+          label: 'Чт • Низ Б + Плечи (Дом)',
+          focus: 'Ноги + добивка дельт + ходьба (БЕЗ ЗАЛА)',
+          exercises: [
+            { id: 'hth1', name: 'Приседания с рюкзаком спереди (гоблет-стиль) с паузой внизу', sets: 3, reps: '15', rest: 90, tip: 'Обними тяжёлый рюкзак у груди, пауза 2 сек в нижней точке.' },
+            { id: 'hth2', name: 'Выпады назад в шаге (с рюкзаком или своим весом)', sets: 3, reps: '12 на ногу', rest: 90, tip: 'Мягко касайся коленом пола, держи корпус ровно.' },
+            { id: 'hth3', name: 'Добивка средних дельт (дроп-сет с бутылками до жжения)', sets: 4, reps: '15–20', rest: 60, tip: '15 полных повторений + сразу 10 частичных в нижней амплитуде.' },
+            { id: 'hth4', name: 'Планка с подкрученным тазом', sets: 3, reps: '60 сек', rest: 60, tip: 'Ровная линия от макушки до пяток.' },
+            { id: 'hth5', name: 'Быстрая ходьба в горку на улице или подъём по лестнице', sets: 1, reps: '20 мин', rest: 60, tip: 'Держи пульс в комфортной зоне (можешь говорить фразами).' },
+          ],
+        },
+      },
+    };
+
+    const TIKTOK_STEPS = [
+      { id: 'tk1', week: 'Неделя 1 (30 ноя – 6 дек)', title: 'Отбери 3 лучших демки', desc: 'Нарежь 3 самых сильных фрагмента по 15–25 сек с лучшим припевом/дропом. Пока ничего не пости.' },
+      { id: 'tk2', week: 'Неделя 2 (7 – 13 дек)', title: 'Атмосферные съёмки в полумраке', desc: 'Сними 10 коротких клипов (5–8 сек): ночные улицы Чехии, экран DAW, профиль с боковым светом, укладка волфката.' },
+      { id: 'tk3', week: 'Неделя 3 (14 – 20 дек)', title: '3 черновика с честным хуком', desc: 'Собери 3 черновика в TikTok с текстом на экране про твоё состояние / путь. Выложи первый тест или покажи 2 людям.' },
+      { id: 'tk4', week: 'Неделя 4 (21 – 30 дек)', title: 'Публикация 3–5 видео в новой форме', desc: 'Выходишь в кадр суше на 4+ кг, без отёков и с ясным спокойным взглядом артиста.' },
+    ];
+
+    const POSTURE_STEPS = [
+      { name: 'Chin Tucks у стены (3×15, пауза 3с)', dur: 45, desc: 'Прижми затылок, лопатки и таз к стене. Мягко втяни подбородок горизонтально назад на 3 секунды, не наклоняя голову вниз.' },
+      { name: 'Wall Angels у стены (3×12)', dur: 50, desc: 'Тыльная сторона кистей и локти прижаты к стене, поясница не прогибается. Плавно скользи руками вверх и вниз.' },
+      { name: 'Растяжка грудных в дверном проёме (2×45с)', dur: 45, desc: 'Поставь предплечья на косяки под углом 90° и сделай мягкий шаг вперёд. Дыши спокойно, раскрывая плечи.' },
+    ];
+
+    /* =====================================================================
+       2. STATE MANAGEMENT (LOCALSTORAGE + EMBEDDED SEED SUPPORT)
+       ===================================================================== */
+    function detectInitialDay() {
+      const now = new Date();
+      const iso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const match = TIMELINE.find((d) => d.iso === iso);
+      return match ? match.dayNum : 1;
+    }
+
+    const DEFAULT_STATE = {
+      theme: 'light',
+      activeTab: 'today',
+      selectedDay: detectInitialDay(),
+      nutritionSub: 'builder',
+      mealDayMode: 'study',
+      lidlTrip: 1,
+      tariff: 'optimum',
+      workoutMode: 'gym',
+      workoutDay: 'mon',
+      planSub: 'care',
+      skinTab: 'am',
+      barberVisit: 1,
+      calSelectedDay: 1,
+      meals: { breakfast: 'b1', lunch: 'l1', snack: 's1', dinner: 'd1' },
+      days: {}, // { "1": { waterMl: 0, steps: 0, clean: false, quests: { amSkin: bool, macros: bool, train: bool, posture: bool, pmSkin: bool, music: bool } } }
+      stage0: {},
+      lidlChecks: {},
+      starterChecks: {},
+      walletSpent: 0,
+      workoutLogs: {}, // { "gm1": { weight: "", sets: [] } }
+      tiktok: {},
+      impulsesWon: 0,
+      weights: [{ date: '30 ноя', dayNum: 1, val: 78.0 }],
+      audits: [], // [{ id, weekKey, label, weight, waist, spent, clean, note }]
+      photos: {
+        start: { front: null, side: null },
+        mid: { front: null, side: null },
+        end: { front: null, side: null },
+      },
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          return mergeState(JSON.parse(raw));
+        }
+        if (window.__P30_EMBEDDED_STATE__) {
+          const seeded = mergeState(window.__P30_EMBEDDED_STATE__);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
+          return seeded;
+        }
+      } catch (e) {
+        console.error('State load error:', e);
+      }
+      return structuredClone(DEFAULT_STATE);
+    }
+
+    function mergeState(parsed) {
+      return {
+        ...structuredClone(DEFAULT_STATE),
+        ...parsed,
+        meals: { ...DEFAULT_STATE.meals, ...(parsed.meals || {}) },
+        photos: {
+          start: { ...DEFAULT_STATE.photos.start, ...(parsed.photos?.start || {}) },
+          mid: { ...DEFAULT_STATE.photos.mid, ...(parsed.photos?.mid || {}) },
+          end: { ...DEFAULT_STATE.photos.end, ...(parsed.photos?.end || {}) },
+        },
+      };
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Память браузера заполнена — удали лишнее фото или сделай JSON-бэкап', true);
+      }
+    }
+
+    function getDayData(dayNum) {
+      if (!state.days[dayNum]) {
+        state.days[dayNum] = { waterMl: 0, steps: 0, clean: false, quests: {} };
+      }
+      return state.days[dayNum];
+    }
+
+    /* =====================================================================
+       3. RPG ENGINE: XP, LEVEL, RATING, STREAK, 5 STATS & 8 BADGES
+       ===================================================================== */
+    function computeRpg() {
+      let xp = 0;
+      let cleanTotal = 0;
+      let fullDays = 0;
+      let trainTotal = 0;
+      let skinTotal = 0;
+      let postureTotal = 0;
+      let musicTotal = 0;
+      let macroTotal = 0;
+      let bestStreak = 0;
+      let runStreak = 0;
+
+      const stage0Done = Object.values(state.stage0).filter(Boolean).length;
+      xp += stage0Done * 20;
+
+      const starterDone = Object.values(state.starterChecks).filter(Boolean).length;
+      xp += starterDone * 10;
+
+      const tiktokDone = Object.values(state.tiktok).filter(Boolean).length;
+      xp += tiktokDone * 45;
+
+      xp += (state.audits?.length || 0) * 30;
+      xp += (state.impulsesWon || 0) * 50;
+
+      for (let d = 1; d <= 30; d++) {
+        const dd = state.days[d];
+        if (!dd) { runStreak = 0; continue; }
+        const q = dd.quests || {};
+        let qDone = 0;
+        if (q.amSkin) { xp += 15; qDone++; skinTotal++; }
+        if (q.macros) { xp += 25; qDone++; macroTotal++; }
+        if (q.train) { xp += 30; qDone++; trainTotal++; }
+        if (q.posture) { xp += 15; qDone++; postureTotal++; }
+        if (q.pmSkin) { xp += 15; qDone++; skinTotal++; }
+        if (q.music) { xp += 20; qDone++; musicTotal++; }
+        if (dd.clean) {
+          xp += 50;
+          cleanTotal++;
+          runStreak++;
+          if (runStreak > bestStreak) bestStreak = runStreak;
+        } else {
+          runStreak = 0;
+        }
+        if (qDone >= 5 && dd.clean) fullDays++;
+      }
+
+      // Active streak backwards from highest clean day
+      let activeStreak = 0;
+      let lastClean = 0;
+      for (let d = 30; d >= 1; d--) {
+        if (state.days[d]?.clean) { lastClean = d; break; }
+      }
+      if (lastClean > 0) {
+        for (let d = lastClean; d >= 1; d--) {
+          if (state.days[d]?.clean) activeStreak++;
+          else break;
+        }
+      }
+
+      const xpPerLvl = 450;
+      const level = Math.min(10, Math.floor(xp / xpPerLvl) + 1);
+      const xpPct = level === 10 ? 100 : Math.round(((xp % xpPerLvl) / xpPerLvl) * 100);
+      const ranks = [
+        'Стартер', 'Чистый вход', 'Анти-хаос', 'Спокойная сила', 'Сухой режим',
+        'V-Силуэт', 'Ясная голова', 'Притяжение', 'Артист в кадре', 'FRESH BOSS'
+      ];
+      const rank = ranks[level - 1];
+
+      const latestWeight = state.weights.length ? state.weights[state.weights.length - 1].val : 78.0;
+      const lostKg = Math.max(0, 78.0 - latestWeight);
+      const ratingRaw =
+        48 +
+        Math.min(1.5, stage0Done * 0.3) +
+        Math.min(11.5, (fullDays / 30) * 11.5) +
+        Math.min(4.5, (lostKg / 4.5) * 4.5) +
+        Math.min(1.5, tiktokDone * 0.375);
+      const rating = Math.min(67, Math.round(ratingRaw * 10) / 10);
+
+      // 5 Character Stats (0–100)
+      const stats = [
+        { name: 'Форма и V-силуэт', val: Math.min(100, Math.round((trainTotal / 18) * 55 + (lostKg / 4.5) * 45)), color: 'var(--sage)' },
+        { name: 'Кожа и свежесть', val: Math.min(100, Math.round((skinTotal / 50) * 100)), color: 'var(--mint-light)' },
+        { name: 'Дисциплина (0 травы)', val: Math.min(100, Math.round((cleanTotal / 30) * 85 + Math.min(15, (state.impulsesWon || 0) * 5))), color: 'var(--amber)' },
+        { name: 'Осанка и шея', val: Math.min(100, Math.round((postureTotal / 25) * 100)), color: '#2A9D8F' },
+        { name: 'Артист (Музыка + TikTok)', val: Math.min(100, Math.round((musicTotal / 20) * 55 + (tiktokDone / 4) * 45)), color: 'var(--terra)' },
+      ];
+
+      // 8 Badges
+      const badges = [
+        { icon: '🧹', name: 'Чистый лист', desc: 'Все 5 шагов Этапа 0', unlocked: stage0Done >= 5 },
+        { icon: '🔥', name: 'Чистая неделя', desc: '7 дней подряд без травы', unlocked: bestStreak >= 7 },
+        { icon: '🍱', name: 'Мастер боксов', desc: '10+ дней по 1850 ккал', unlocked: macroTotal >= 10 },
+        { icon: '💧', name: 'Анти-отёк', desc: 'Вес 76.0 кг и ниже', unlocked: latestWeight <= 76.0 },
+        { icon: '🧘', name: 'Железная шея', desc: '10+ вечеров Chin Tucks', unlocked: postureTotal >= 10 },
+        { icon: '🛡️', name: 'Анти-импульс', desc: 'Устоял в SOS-щите 3+ раза', unlocked: (state.impulsesWon || 0) >= 3 },
+        { icon: '🎵', name: 'Первый дроп', desc: '3+ этапа TikTok-квеста', unlocked: tiktokDone >= 3 },
+        { icon: '👑', name: 'Босс 30 дней', desc: '25+ закрытых дней', unlocked: fullDays >= 25 },
+      ];
+
+      return { xp, level, xpPct, rank, rating, latestWeight, activeStreak, bestStreak, cleanTotal, fullDays, stats, badges };
+    }
+
+    /* =====================================================================
+       4. THEME & TAB NAVIGATION
+       ===================================================================== */
+    function applyTheme() {
+      const dark = state.theme === 'dark';
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      document.getElementById('theme-toggle-btn').textContent = dark ? '🌙' : '☀️';
+      document.getElementById('meta-theme-color').setAttribute('content', dark ? '#0F1714' : '#F4F7F4');
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      ['today', 'nutrition', 'workouts', 'plan', 'progress'].forEach((id) => {
+        document.getElementById(`tab-${id}`).classList.toggle('active', id === tabId);
+        document.getElementById(`nav-${id}`).classList.toggle('active', id === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (tabId === 'today') renderToday();
+      if (tabId === 'nutrition') renderNutrition();
+      if (tabId === 'workouts') renderWorkouts();
+      if (tabId === 'plan') renderPlan();
+      if (tabId === 'progress') renderProgress();
+    }
+
+    /* =====================================================================
+       5. TAB 1: TODAY COMMAND CENTER
+       ===================================================================== */
+    function selectDay(dayNum) {
+      state.selectedDay = Math.max(1, Math.min(31, dayNum));
+      const d = TIMELINE[state.selectedDay - 1];
+      if (d.wkKey) state.workoutDay = d.wkKey;
+      saveState();
+      renderToday();
+    }
+
+    function shiftSelectedDay(delta) {
+      selectDay(state.selectedDay + delta);
+    }
+
+    function renderToday() {
+      const rpg = computeRpg();
+      const info = TIMELINE[state.selectedDay - 1];
+      const dd = getDayData(state.selectedDay);
+
+      // Header subtitle
+      document.getElementById('hdr-day-status').textContent =
+        `${info.isFinal ? 'Финал' : 'День ' + info.dayNum} • ${info.dateLabel} • LVL ${rpg.level}`;
+
+      // Day dropdown
+      const sel = document.getElementById('today-day-select');
+      sel.innerHTML = TIMELINE.map((d) =>
+        `<option value="${d.dayNum}" ${d.dayNum === state.selectedDay ? 'selected' : ''}>${d.isFinal ? 'Финал (30 дек)' : `День ${d.dayNum} (${d.dateLabel})`}</option>`
+      ).join('');
+
+      // Mode badge
+      const badge = document.getElementById('today-mode-badge');
+      badge.textContent = info.isFinal
+        ? '🏆 Финал 30 декабря'
+        : (info.isWork ? '💼 Работа + Контейнеры' : '📚 Учёба + Тренировка');
+
+      document.getElementById('hero-day-heading').textContent =
+        info.isFinal ? 'Финал • 30 декабря' : `День ${info.dayNum} • ${info.wdName}, ${info.dateLabel}`;
+      document.getElementById('hero-day-sub').textContent = info.wkTitle;
+
+      // Level, XP, Hero Stats
+      document.getElementById('hero-lvl-label').textContent = `Уровень ${rpg.level} • ${rpg.rank}`;
+      document.getElementById('hero-xp-label').textContent = `${rpg.xp} XP`;
+      document.getElementById('hero-xp-bar').style.width = `${Math.max(4, rpg.xpPct)}%`;
+      document.getElementById('hero-rating-val').textContent = `${rpg.rating} / 100`;
+      document.getElementById('hero-streak-val').textContent = `🔥 ${rpg.activeStreak} дн`;
+      document.getElementById('hero-weight-val').textContent = `${rpg.latestWeight.toFixed(1)} кг`;
+
+      // Clean day button
+      const cleanBtn = document.getElementById('clean-day-btn');
+      cleanBtn.classList.toggle('confirmed', !!dd.clean);
+      document.getElementById('clean-day-icon').textContent = dd.clean ? '✅' : '🌿';
+      document.getElementById('clean-day-title').textContent = dd.clean
+        ? 'Чистый день подтверждён! (0 травы / 0 мусора)'
+        : 'Подтвердить чистый день (0 травы / 0 мусора)';
+      document.getElementById('clean-day-sub').textContent = dd.clean
+        ? 'Отличная выдержка. Утром проснёшься со свежей головой и без отёков.'
+        : 'Нажми вечером, когда прошёл день чисто — получишь +50 XP и +1 к серии';
+      document.getElementById('clean-day-badge').textContent = dd.clean ? 'ГОТОВО ✓' : '+50 XP';
+
+      // Water tracker
+      const liters = (dd.waterMl / 1000).toFixed(2);
+      const waterPct = Math.min(100, Math.round((dd.waterMl / 2750) * 100));
+      document.getElementById('water-val-pill').textContent = `${liters} / 2.75 л`;
+      document.getElementById('water-bar').style.width = `${waterPct}%`;
+      const hr = new Date().getHours();
+      const waterNote = document.getElementById('water-evening-note');
+      if (hr >= 19) {
+        waterNote.innerHTML = '<strong style="color:var(--terra);">⏰ Вечер (после 19:30):</strong> закрываем воду, чтобы утром лицо было без отёков.';
+      } else {
+        waterNote.textContent = 'Цель 2.75 л до 19:30 — выводит лишнюю воду и убирает отёки лица.';
+      }
+
+      // Steps tracker
+      document.getElementById('steps-slider').value = dd.steps || 0;
+      document.getElementById('steps-val-pill').textContent = `${(dd.steps || 0).toLocaleString('ru-RU')} / 11 000`;
+
+      // Weight quick tracker
+      const diff = (rpg.latestWeight - 78.0).toFixed(1);
+      document.getElementById('today-weight-delta').textContent =
+        rpg.latestWeight < 78.0 ? `${diff} кг (цель 73.5)` : 'Цель: 73.5 кг';
+
+      // Auto-Reminders strip
+      const rems = [];
+      if (info.isShave) rems.push('🪒 Гладкое бритьё по росту волос');
+      if (info.isPillow) rems.push('🛏️ Сменить наволочку');
+      if (info.isMask) rems.push('💆 Питательная маска для волос (10 мин)');
+      if (info.isLidl1) rems.push('🛒 Закупка Lidl №1 (на Пн–Чт)');
+      if (info.isLidl2) rems.push('🛒 18:00 Lidl №2 + 19:30 Готовка 6 боксов');
+      if (info.isPhoto) rems.push('📷 Контрольное фото (Анфас + Профиль)');
+      if (info.isAudit) rems.push('📊 Воскресный аудит (5 цифр)');
+      rems.push(info.azelaicTonight ? '🧴 Вечер: Азелаинка на сухую кожу' : '🧴 Вечер: пауза от азелаинки (только крем)');
+
+      document.getElementById('today-reminders-list').innerHTML = rems
+        .map((r) => `<span class="pill" style="background:var(--surface);">${r}</span>`).join('');
+
+      // Daily Quests
+      const modeLabel = state.workoutMode === 'gym' ? 'В зале' : 'Дома/Площадка';
+      const quests = [
+        { id: 'amSkin', title: 'Утренний уход + SPF 50+', sub: 'Balea Med гель + бумажное полотенце + SPF 50+ (защита пятен).', xp: 15 },
+        { id: 'macros', title: 'Питание 1 850 ккал / 150 г белка', sub: 'Без соли после 18:00, ужин до 20:00 + мятная паста.', xp: 25 },
+        {
+          id: 'train',
+          title: info.isTrain ? `Тренировка (${modeLabel}): ${info.wkTitle}` : 'Рабочая смена с контейнерами + 10–12k шагов',
+          sub: info.isTrain ? '45–55 мин под V-силуэт (переключить Зал/Дом можно во вкладке «Тренировки»).' : 'Грей свои 2 бокса в микроволновке, не заходи в пекарни.',
+          xp: 30,
+        },
+        { id: 'posture', title: 'Осанка 7 минут (Chin Tucks + Wall Angels)', sub: 'У стены + растяжка грудных в дверном проёме.', xp: 15 },
+        {
+          id: 'pmSkin',
+          title: info.azelaicTonight ? 'Вечерний уход + Азелаинка' : 'Вечерний уход (восстановление барьера)',
+          sub: info.azelaicTonight
+            ? (info.dayNum <= 14 ? 'Недели 1–2 (через вечер): умывание → 10 мин сухая кожа → горошина Skinoren → через 15 мин крем.' : 'Недели 3–4 (каждый вечер): умывание → сухая кожа → Skinoren → крем.')
+            : 'Сегодня вечер отдыха от кислоты: мягкое умывание Balea Med + барьерный крем.',
+          xp: 15,
+        },
+        { id: 'music', title: '30–45 мин на музыку / TikTok-заготовки', sub: 'Сводить трек, нарезать сниппеты или снять атмосферный кадр.', xp: 20 },
+      ];
+
+      let doneCount = 0;
+      document.getElementById('today-quests-list').innerHTML = quests.map((q) => {
+        const done = !!dd.quests[q.id];
+        if (done) doneCount++;
+        return `
+          <div class="check-row ${done ? 'done' : ''}" onclick="toggleTodayQuest('${q.id}', ${q.xp})">
+            <div class="check-box">${done ? '✓' : ''}</div>
+            <div style="flex:1; min-width:0;">
+              <div class="check-title">${q.title}</div>
+              <div class="check-sub">${q.sub}</div>
+            </div>
+            <span class="pill pill-amber" style="flex-shrink:0;">+${q.xp} XP</span>
+          </div>
+        `;
+      }).join('');
+
+      // Ring progress (6 quests + clean day = 7 milestones)
+      const totalPts = doneCount + (dd.clean ? 1 : 0);
+      const pct = Math.round((totalPts / 7) * 100);
+      const circ = 263.89;
+      document.getElementById('today-ring-arc').style.strokeDashoffset = String(circ - (circ * pct) / 100);
+      document.getElementById('today-ring-pct').textContent = `${pct}%`;
+      document.getElementById('today-quests-count').textContent = `${doneCount} / 6`;
+    }
+
+    function toggleTodayQuest(qid, xpVal) {
+      const dd = getDayData(state.selectedDay);
+      const wasDone = !!dd.quests[qid];
+      dd.quests[qid] = !wasDone;
+      saveState();
+      renderToday();
+      if (!wasDone) {
+        showToast(`+${xpVal} XP — шаг сделан 🌿`);
+        const all6 = ['amSkin', 'macros', 'train', 'posture', 'pmSkin', 'music'].every((k) => dd.quests[k]);
+        if (all6 && dd.clean) {
+          fireConfetti();
+          showToast('День закрыт на 100%! Так держит слово артист 🔥');
+        }
+      }
+    }
+
+    function toggleCleanDay() {
+      const dd = getDayData(state.selectedDay);
+      dd.clean = !dd.clean;
+      saveState();
+      renderToday();
+      if (dd.clean) {
+        fireConfetti();
+        showToast('+50 XP! Чистый день в копилку 🔥');
+      }
+    }
+
+    function adjustWater(deltaMl) {
+      const dd = getDayData(state.selectedDay);
+      dd.waterMl = Math.max(0, Math.min(4500, (dd.waterMl || 0) + deltaMl));
+      saveState();
+      renderToday();
+      if (deltaMl > 0 && dd.waterMl === 2750) showToast('Норма воды 2.75 л выполнена 💧');
+    }
+
+    function setSteps(val) {
+      const dd = getDayData(state.selectedDay);
+      dd.steps = Math.max(0, Math.min(25000, val));
+      saveState();
+      document.getElementById('steps-val-pill').textContent = `${dd.steps.toLocaleString('ru-RU')} / 11 000`;
+    }
+
+    function adjustSteps(delta) {
+      const dd = getDayData(state.selectedDay);
+      setSteps((dd.steps || 0) + delta);
+      document.getElementById('steps-slider').value = dd.steps;
+      if (delta > 0 && dd.steps >= 10000 && dd.steps - delta < 10000) showToast('10 000 шагов пройдено! 🚶');
+    }
+
+    function logWeightFromToday() {
+      const inp = document.getElementById('today-weight-input');
+      const val = parseFloat(inp.value);
+      if (isNaN(val) || val < 45 || val > 130) {
+        showToast('Введи реальный вес (например 77.2)', true);
+        return;
+      }
+      const info = TIMELINE[state.selectedDay - 1];
+      const idx = state.weights.findIndex((w) => w.dayNum === info.dayNum);
+      if (idx >= 0) state.weights[idx].val = val;
+      else state.weights.push({ date: info.dateLabel, dayNum: info.dayNum, val });
+      state.weights.sort((a, b) => a.dayNum - b.dayNum);
+      inp.value = '';
+      saveState();
+      renderToday();
+      showToast(`Вес ${val.toFixed(1)} кг сохранён (${info.dateLabel})`);
+    }
+
+    /* =====================================================================
+       6. TAB 2: NUTRITION, LIDL & BUDGET
+       ===================================================================== */
+    function setNutritionSub(sub) {
+      state.nutritionSub = sub;
+      saveState();
+      renderNutrition();
+    }
+
+    function setMealDayMode(mode) {
+      state.mealDayMode = mode;
+      if (mode === 'study') state.meals = { breakfast: 'b1', lunch: 'l1', snack: 's1', dinner: 'd1' };
+      else state.meals = { breakfast: 'b2', lunch: 'l5', snack: 's2', dinner: 'd1' };
+      saveState();
+      renderNutrition();
+    }
+
+    function applyMealPreset(type) {
+      if (type === 'study') { state.mealDayMode = 'study'; state.meals = { breakfast: 'b1', lunch: 'l1', snack: 's1', dinner: 'd1' }; }
+      if (type === 'work') { state.mealDayMode = 'work'; state.meals = { breakfast: 'b2', lunch: 'l1', snack: 's2', dinner: 'd3' }; }
+      if (type === 'protein') { state.meals = { breakfast: 'b3', lunch: 'l3', snack: 's3', dinner: 'd1' }; }
+      if (type === 'potassium') { state.meals = { breakfast: 'b2', lunch: 'l2', snack: 's1', dinner: 'd2' }; }
+      saveState();
+      renderNutrition();
+      showToast('Пресет рациона применён 🍽️');
+    }
+
+    function pickMeal(slot, id) {
+      state.meals[slot] = id;
+      saveState();
+      renderNutrition();
+    }
+
+    function renderNutrition() {
+      ['builder', 'lidl', 'budget'].forEach((s) => {
+        document.getElementById(`nut-sub-${s}`).classList.toggle('active', state.nutritionSub === s);
+        document.getElementById(`nut-panel-${s}`).style.display = state.nutritionSub === s ? 'flex' : 'none';
+      });
+
+      // 1. Meal Builder
+      document.getElementById('meal-mode-study').classList.toggle('active', state.mealDayMode === 'study');
+      document.getElementById('meal-mode-work').classList.toggle('active', state.mealDayMode === 'work');
+
+      let kcal = 0, p = 0, f = 0, c = 0;
+      document.getElementById('meal-slots-container').innerHTML = Object.entries(MEAL_DATA).map(([slotKey, slot]) => {
+        const chosen = state.meals[slotKey];
+        const cards = slot.options.map((m) => {
+          const act = m.id === chosen;
+          if (act) { kcal += m.kcal; p += m.p; f += m.f; c += m.c; }
+          return `
+            <button onclick="pickMeal('${slotKey}','${m.id}')" class="card-soft" style="text-align:left; border-width:1.5px; ${act ? 'border-color:var(--sage); background:var(--mint-bg);' : ''}">
+              <div class="row-between">
+                <span class="fw-800 text-sm">${m.name}</span>
+                <span style="color:var(--sage); font-weight:800;">${act ? '●' : '○'}</span>
+              </div>
+              <div class="text-xs text-muted mt-2" style="line-height:1.4;">${m.desc}</div>
+              <div class="row-wrap text-xs fw-700 mt-2" style="gap:10px;">
+                <span>${m.kcal} ккал</span>
+                <span class="text-sage">Б ${m.p}</span>
+                <span class="text-amber">Ж ${m.f}</span>
+                <span class="text-muted">У ${m.c}</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <h3 class="section-title">${slot.title}</h3>
+                <p class="section-sub">${slot.hint}</p>
+              </div>
+            </div>
+            <div class="grid-auto">${cards}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('m-kcal').textContent = kcal;
+      document.getElementById('m-p').textContent = `${p} г`;
+      document.getElementById('m-f').textContent = `${f} г`;
+      document.getElementById('m-c').textContent = `${c} г`;
+
+      const kb = document.getElementById('mb-kcal');
+      kb.style.width = `${Math.min(100, (kcal / 1850) * 100)}%`;
+      kb.className = `bar-fill ${kcal > 1950 ? 'bar-fill-danger' : ''}`;
+      document.getElementById('mb-p').style.width = `${Math.min(100, (p / 150) * 100)}%`;
+      document.getElementById('mb-f').style.width = `${Math.min(100, (f / 55) * 100)}%`;
+      document.getElementById('mb-c').style.width = `${Math.min(100, (c / 185) * 100)}%`;
+
+      const verd = document.getElementById('macro-verdict');
+      if (kcal >= 1750 && kcal <= 1940 && p >= 140) {
+        verd.textContent = '✓ Идеальный коридор сушки: жир уходит, мышцы защищены, сытость держится.';
+        verd.style.color = 'var(--sage)';
+      } else if (kcal > 1940) {
+        verd.textContent = `⚠ Выше цели (+${kcal - 1850} ккал) — убери 10–15 г орехов или выбери лёгкий перекус.`;
+        verd.style.color = 'var(--amber)';
+      } else {
+        verd.textContent = `ℹ Чуть ниже 1850 (${kcal} ккал) — можно добавить яблоко или 15 г орехов Alesto.`;
+        verd.style.color = 'var(--text-secondary)';
+      }
+
+      // 2. Lidl & Wallet
+      const left = 1800 - (state.walletSpent || 0);
+      const wPct = Math.min(100, Math.round(((state.walletSpent || 0) / 1800) * 100));
+      document.getElementById('wallet-left-pill').textContent = left >= 0 ? `Остаток: ${left} Kč` : `Перерасход: ${Math.abs(left)} Kč`;
+      document.getElementById('wallet-left-pill').className = `pill ${left < 0 ? 'pill-terra' : (left < 350 ? 'pill-amber' : '')}`;
+      const wBar = document.getElementById('wallet-bar');
+      wBar.style.width = `${wPct}%`;
+      wBar.className = `bar-fill ${left < 0 ? 'bar-fill-danger' : (left < 350 ? 'bar-fill-amber' : '')}`;
+      document.getElementById('wallet-spent-label').textContent = `Потрачено на этой неделе: ${state.walletSpent || 0} Kč`;
+
+      document.getElementById('lidl-trip-btn-1').classList.toggle('active', state.lidlTrip === 1);
+      document.getElementById('lidl-trip-btn-2').classList.toggle('active', state.lidlTrip === 2);
+
+      document.getElementById('lidl-checklist').innerHTML = LIDL_LISTS[state.lidlTrip].map((item) => {
+        const done = !!state.lidlChecks[item.id];
+        return `
+          <div class="check-row ${done ? 'done' : ''}" onclick="toggleLidlCheck('${item.id}')">
+            <div class="check-box">${done ? '✓' : ''}</div>
+            <div style="flex:1;"><div class="check-title">${item.name}</div></div>
+            <span class="text-xs fw-800 text-muted" style="flex-shrink:0;">~${item.price} Kč</span>
+          </div>
+        `;
+      }).join('');
+
+      // 3. Starter 30-Day Budget
+      const isEco = state.tariff === 'economy';
+      document.getElementById('tar-opt').classList.toggle('active', !isEco);
+      document.getElementById('tar-eco').classList.toggle('active', isEco);
+
+      let startTot = 0, startBought = 0;
+      document.getElementById('starter-stores-container').innerHTML = STARTER_STORES.map((grp) => {
+        const itemsHtml = grp.items.map((it) => {
+          const pr = isEco ? it.eco : it.opt;
+          startTot += pr;
+          const done = !!state.starterChecks[it.id];
+          if (done) startBought += pr;
+          return `
+            <div class="check-row ${done ? 'done' : ''}" onclick="toggleStarterCheck('${it.id}')">
+              <div class="check-box">${done ? '✓' : ''}</div>
+              <div style="flex:1;"><div class="check-title">${it.name}</div></div>
+              <span class="text-xs fw-800 text-amber" style="flex-shrink:0;">~${pr} Kč</span>
+            </div>
+          `;
+        }).join('');
+        return `
+          <div class="card">
+            <div class="fw-800 text-sm text-sage" style="margin-bottom:10px;">🏪 ${grp.store}</div>
+            <div class="stack-sm">${itemsHtml}</div>
+          </div>
+        `;
+      }).join('') + `
+        <div class="card-soft row-between">
+          <div>
+            <div class="fw-800 text-sm">🥗 Продукты Lidl на 4.3 недели (30 дней)</div>
+            <div class="text-xs text-muted">${isEco ? 'Режим Эконом (~1 500 Kč/нед)' : 'Режим Оптимум (~1 680 Kč/нед, потолок 1 800 Kč)'}</div>
+          </div>
+          <span class="pill">~${(isEco ? 6450 : 7200).toLocaleString('ru-RU')} Kč</span>
+        </div>
+      `;
+
+      const foodMonth = isEco ? 6450 : 7200;
+      document.getElementById('budget-grand-total').textContent = `~${(startTot + foodMonth).toLocaleString('ru-RU')} Kč`;
+      document.getElementById('budget-bought-kc').textContent = `${startBought.toLocaleString('ru-RU')} Kč`;
+      document.getElementById('budget-left-kc').textContent = `${Math.max(0, startTot - startBought).toLocaleString('ru-RU')} Kč`;
+      document.getElementById('budget-progress-bar').style.width = `${startTot ? Math.round((startBought / startTot) * 100) : 0}%`;
+    }
+
+    function setLidlTrip(n) { state.lidlTrip = n; saveState(); renderNutrition(); }
+    function toggleLidlCheck(id) { state.lidlChecks[id] = !state.lidlChecks[id]; saveState(); renderNutrition(); }
+    function resetLidlChecks() { state.lidlChecks = {}; saveState(); renderNutrition(); showToast('Галочки Lidl сброшены'); }
+    function setTariff(t) { state.tariff = t; saveState(); renderNutrition(); }
+    function toggleStarterCheck(id) {
+      const was = !!state.starterChecks[id];
+      state.starterChecks[id] = !was;
+      saveState();
+      renderNutrition();
+      if (!was) showToast('+10 XP — куплено!');
+    }
+    function addWalletSpend() {
+      const inp = document.getElementById('wallet-add-input');
+      const v = parseInt(inp.value, 10);
+      if (isNaN(v) || v <= 0) { showToast('Введи сумму в кронах', true); return; }
+      state.walletSpent = (state.walletSpent || 0) + v;
+      inp.value = '';
+      saveState();
+      renderNutrition();
+      showToast(`Добавлено ${v} Kč в расходы недели`);
+    }
+    function resetWalletWeek() {
+      state.walletSpent = 0;
+      saveState();
+      renderNutrition();
+      showToast('Кошелёк обновлён на новую неделю (1 800 Kč)');
+    }
+
+    /* =====================================================================
+       7. TAB 3: WORKOUTS (GYM + NO-GYM), REST TIMER & POSTURE TRAINER
+       ===================================================================== */
+    function setWorkoutMode(mode) {
+      state.workoutMode = mode;
+      saveState();
+      renderWorkouts();
+      showToast(mode === 'gym' ? 'Режим: В зале 🏋️' : 'Режим: Дома / Площадка (без зала) 🏠');
+    }
+
+    function setWorkoutDay(key) {
+      state.workoutDay = key;
+      saveState();
+      renderWorkouts();
+    }
+
+    function renderWorkouts() {
+      const isGym = state.workoutMode === 'gym';
+      document.getElementById('wk-mode-gym').classList.toggle('active', isGym);
+      document.getElementById('wk-mode-home').classList.toggle('active', !isGym);
+
+      const dayKeys = [
+        { k: 'mon', t: 'Пн • Верх А' },
+        { k: 'tue', t: 'Вт • Низ А' },
+        { k: 'wed', t: 'Ср • Верх Б' },
+        { k: 'thu', t: 'Чт • Низ Б' },
+        { k: 'wknd', t: 'Пт–Вс • Работа' },
+      ];
+      document.getElementById('wk-day-pills').innerHTML = dayKeys.map((d) =>
+        `<button class="day-pill ${state.workoutDay === d.k ? 'active' : ''}" onclick="setWorkoutDay('${d.k}')">${d.t}</button>`
+      ).join('');
+
+      const listEl = document.getElementById('wk-exercises-list');
+      if (state.workoutDay === 'wknd') {
+        listEl.innerHTML = `
+          <div class="card-mint" style="text-align:center; padding:24px;">
+            <div style="font-size:32px;">💼🚶‍♂️</div>
+            <h3 class="section-title mt-2">Пятница — Воскресенье: Восстановление</h3>
+            <p class="text-sm text-muted mt-2" style="max-width:480px; margin:8px auto 0;">
+              Мышцы плеч и спины растут именно сейчас. Никакого железа — только <strong>10 000–12 000 шагов</strong>, твои контейнеры на работе и 7-минутная осанка вечером.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const plan = WORKOUTS[state.workoutMode][state.workoutDay];
+      listEl.innerHTML = `
+        <div class="text-xs fw-800 text-sage" style="padding:0 4px;">${plan.focus}</div>
+        ${plan.exercises.map((ex, i) => {
+          const log = state.workoutLogs[ex.id] || { weight: '', sets: [] };
+          const setBtns = Array.from({ length: ex.sets }, (_, sIdx) => {
+            const done = !!log.sets[sIdx];
+            return `<button class="set-btn ${done ? 'done' : ''}" onclick="toggleWorkoutSet('${ex.id}', ${sIdx}, ${ex.rest})">${sIdx + 1}</button>`;
+          }).join('');
+          return `
+            <div class="card" style="padding:15px;">
+              <div class="row-between" style="align-items:flex-start;">
+                <div style="flex:1; min-width:0;">
+                  <div class="text-xs fw-800 text-sage">Упражнение 0${i + 1} • ${ex.sets} × ${ex.reps}</div>
+                  <div class="fw-800 text-sm" style="margin-top:2px;">${ex.name}</div>
+                </div>
+                <span class="pill pill-neutral" style="flex-shrink:0;">Отдых ${ex.rest}с</span>
+              </div>
+
+              <div class="row-between mt-3" style="flex-wrap:wrap;">
+                <div class="row-wrap" style="gap:6px;">${setBtns}</div>
+                <input type="text" class="input" style="width:120px; padding:7px 10px; font-size:12.5px;"
+                  value="${log.weight || ''}"
+                  placeholder="${isGym ? 'Вес (кг)' : 'Рюкзак / повт'}"
+                  onchange="saveExerciseWeight('${ex.id}', this.value)" />
+              </div>
+
+              <details class="wellness-acc mt-3" style="background:var(--surface-soft);">
+                <summary style="padding:8px 12px; font-size:12px;">
+                  <span>💡 Техника и акцент</span>
+                  <span class="text-muted">▾</span>
+                </summary>
+                <div class="acc-body" style="padding:8px 12px 10px; font-size:12px;">${ex.tip}</div>
+              </details>
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function toggleWorkoutSet(exId, setIdx, suggestedRest) {
+      if (!state.workoutLogs[exId]) state.workoutLogs[exId] = { weight: '', sets: [] };
+      const nowDone = !state.workoutLogs[exId].sets[setIdx];
+      state.workoutLogs[exId].sets[setIdx] = nowDone;
+      saveState();
+      renderWorkouts();
+      if (nowDone) {
+        document.getElementById('rest-hint').innerHTML =
+          `Подход готов! <button style="color:var(--sage); font-weight:800; text-decoration:underline;" onclick="startRestTimer(${suggestedRest})">Запустить отдых ${suggestedRest}с</button>`;
+      }
+    }
+
+    function saveExerciseWeight(exId, val) {
+      if (!state.workoutLogs[exId]) state.workoutLogs[exId] = { weight: '', sets: [] };
+      state.workoutLogs[exId].weight = val;
+      saveState();
+    }
+
+    // Rest Timer
+    let restInt = null, restSec = 90, restPaused = false;
+    function updateRestUI() {
+      const m = String(Math.floor(restSec / 60)).padStart(2, '0');
+      const s = String(restSec % 60).padStart(2, '0');
+      document.getElementById('rest-display').textContent = `${m}:${s}`;
+    }
+    function startRestTimer(sec) {
+      clearInterval(restInt);
+      restSec = sec;
+      restPaused = false;
+      document.getElementById('rest-pause-btn').textContent = '⏸';
+      document.getElementById('rest-hint').textContent = 'Отдыхай, восстанови дыхание...';
+      updateRestUI();
+      restInt = setInterval(() => {
+        if (restPaused) return;
+        restSec--;
+        updateRestUI();
+        if (restSec <= 0) {
+          clearInterval(restInt);
+          restInt = null;
+          playGentleChime();
+          document.getElementById('rest-hint').textContent = 'Время вышло — следующий подход!';
+          showToast('Отдых окончен! К следующему подходу 💪');
+        }
+      }, 1000);
+    }
+    function togglePauseRest() {
+      if (!restInt) return;
+      restPaused = !restPaused;
+      document.getElementById('rest-pause-btn').textContent = restPaused ? '▶' : '⏸';
+    }
+    function resetRestTimer() {
+      clearInterval(restInt);
+      restInt = null;
+      restSec = 90;
+      restPaused = false;
+      document.getElementById('rest-pause-btn').textContent = '⏸';
+      document.getElementById('rest-hint').textContent = 'Нажми на подход или выбери время';
+      updateRestUI();
+    }
+
+    // Interactive 7-Minute Posture Trainer
+    let postureIdx = 0, postureSec = POSTURE_STEPS[0].dur, postureInt = null;
+    function renderPostureUI() {
+      const st = POSTURE_STEPS[postureIdx];
+      document.getElementById('posture-step-badge').textContent = `Шаг ${postureIdx + 1} / 3`;
+      document.getElementById('posture-ex-name').textContent = st.name;
+      document.getElementById('posture-ex-desc').textContent = st.desc;
+      const m = String(Math.floor(postureSec / 60)).padStart(2, '0');
+      const s = String(postureSec % 60).padStart(2, '0');
+      document.getElementById('posture-timer-big').textContent = `${m}:${s}`;
+    }
+    function selectPostureStep(i) {
+      clearInterval(postureInt); postureInt = null;
+      postureIdx = i;
+      postureSec = POSTURE_STEPS[i].dur;
+      document.getElementById('posture-start-btn').textContent = '▶ Старт шага';
+      document.getElementById('posture-phase-lbl').textContent = 'ГОТОВ К СТАРТУ';
+      renderPostureUI();
+    }
+    function togglePostureTrainer() {
+      const btn = document.getElementById('posture-start-btn');
+      if (postureInt) {
+        clearInterval(postureInt); postureInt = null;
+        btn.textContent = '▶ Продолжить';
+        document.getElementById('posture-phase-lbl').textContent = 'ПАУЗА';
+        return;
+      }
+      btn.textContent = '⏸ Пауза';
+      postureInt = setInterval(() => {
+        postureSec--;
+        if (postureIdx === 0) {
+          const cycle = postureSec % 5;
+          document.getElementById('posture-phase-lbl').textContent = cycle >= 2 ? 'ВТЯНИ ПОДБОРОДОК (3с)' : 'РАССЛАБЬ (2с)';
+        } else {
+          document.getElementById('posture-phase-lbl').textContent = 'ПЛАВНО И СПОКОЙНО';
+        }
+        renderPostureUI();
+        if (postureSec <= 0) {
+          clearInterval(postureInt); postureInt = null;
+          playGentleChime();
+          if (postureIdx < 2) {
+            showToast('Шаг завершён! Переходим к следующему');
+            selectPostureStep(postureIdx + 1);
+          } else {
+            document.getElementById('posture-phase-lbl').textContent = 'БЛОК ОСАНКИ ВЫПОЛНЕН ✓';
+            btn.textContent = '▶ Заново';
+            showToast('Осанка выполнена! Отметь +15 XP в «Сегодня» 🧘');
+          }
+        }
+      }, 1000);
+    }
+    function nextPostureStep() { selectPostureStep((postureIdx + 1) % 3); }
+    function resetPostureTrainer() { selectPostureStep(0); }
+
+    /* =====================================================================
+       8. TAB 4: CARE, RULES & 30-DAY CALENDAR + TIKTOK
+       ===================================================================== */
+    function setPlanSub(sub) { state.planSub = sub; saveState(); renderPlan(); }
+    function setSkinTab(t) { state.skinTab = t; saveState(); renderPlan(); }
+    function setBarberVisit(v) { state.barberVisit = v; saveState(); renderPlan(); }
+
+    function renderPlan() {
+      ['care', 'rules', 'cal'].forEach((s) => {
+        document.getElementById(`plan-sub-${s}`).classList.toggle('active', state.planSub === s);
+        document.getElementById(`plan-panel-${s}`).style.display = state.planSub === s ? 'flex' : 'none';
+      });
+
+      // 4.1 Skin & Barber
+      const isAm = state.skinTab === 'am';
+      document.getElementById('skin-tab-am').classList.toggle('active', isAm);
+      document.getElementById('skin-tab-pm').classList.toggle('active', !isAm);
+
+      const curDay = TIMELINE[state.selectedDay - 1];
+      document.getElementById('azelaic-auto-hint').textContent = curDay.azelaicTonight
+        ? `День ${curDay.dayNum}: сегодня вечером наносим азелаиновую кислоту на сухую кожу.`
+        : `День ${curDay.dayNum}: сегодня вечер отдыха от кислоты (только умывание + крем).`;
+
+      const steps = isAm
+        ? [
+            { n: '01', t: 'Мягкое умывание (45 сек)', d: 'Balea med Ultra Sensitive čisticí pleťový gel тёплой водой.' },
+            { n: '02', t: 'Сушка без бактерий', d: 'Промокнуть лицо одноразовым бумажным полотенцем.' },
+            { n: '03', t: 'SPF 50+ обязательно', d: 'Garnier BHA + Niacinamid SPF 50+ (или ISANA Anti-UV SPF 50). Без SPF тёмные пятна не осветлятся даже зимой.' },
+          ]
+        : [
+            { n: '01', t: 'Умывание (60 сек)', d: 'Balea med Ultra Sensitive смывает SPF и городскую пыль.' },
+            { n: '02', t: 'Ждём 10 минут до полной сухости', d: 'Важно! На влажной коже азелаиновая кислота будет сильно щипать.' },
+            { n: '03', t: 'Азелаиновая кислота (горошина)', d: 'Skinoren 20% (или Nerds 10%). Нед. 1–2 через вечер, Нед. 3–4 каждый вечер.' },
+            { n: '04', t: 'Через 15 мин — барьерный крем', d: 'Balea med krém na ochranu kožní bariéry. На созревший прыщ — патч Balea.' },
+          ];
+
+      document.getElementById('skin-steps-list').innerHTML = steps.map((st) => `
+        <div class="card-soft" style="display:flex; gap:12px; align-items:flex-start;">
+          <span class="pill" style="flex-shrink:0;">${st.n}</span>
+          <div>
+            <div class="fw-800 text-sm">${st.t}</div>
+            <div class="text-xs text-muted mt-2" style="margin-top:2px;">${st.d}</div>
+          </div>
+        </div>
+      `).join('');
+
+      const b1 = state.barberVisit === 1;
+      document.getElementById('barb-btn-1').classList.toggle('active', b1);
+      document.getElementById('barb-btn-2').classList.toggle('active', !b1);
+      document.getElementById('barber-ru-note').textContent = b1
+        ? 'Конец января (через 1.5–2 мес): убрать внутренний вес ножницами, сохранив всю длину.'
+        : 'Конец февраля — март (через 3–3.5 мес): финальная многослойная стрижка волфкат/шэг.';
+      document.getElementById('barber-cz-box').textContent = b1
+        ? 'Dobrý den, nechávám si narůst delší wolfcut / shag. Prosím nechci strojek, nezkracovat délku na zátylku a kolem uší, ani na ofině. Potřebuji jen odlehčit vnitřní objem nůžkami (pointing/slicing), prosím nepoužívat efilační nůžky u kořínků.'
+        : 'Dobrý den, chtěl bych delší vrstvený wolfcut / shag podle fotky. Nahoře výraznější vrstvy pro objem, trhaná ofina k očím/obočí, zakryté uši a delší texturovaný zátylek k límci bez rovné kontury. Pouze nůžky, nechci strojek.';
+
+      // 4.2 Stage 0 & 8 Rules
+      const s0Done = Object.values(state.stage0).filter(Boolean).length;
+      document.getElementById('stage0-count').textContent = `${s0Done} / ${STAGE0_ITEMS.length}`;
+      document.getElementById('stage0-list').innerHTML = STAGE0_ITEMS.map((it) => {
+        const done = !!state.stage0[it.id];
+        return `
+          <div class="check-row ${done ? 'done' : ''}" onclick="toggleStage0('${it.id}')">
+            <div class="check-box">${done ? '✓' : ''}</div>
+            <div>
+              <div class="check-title">${it.title}</div>
+              <div class="check-sub">${it.sub}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('iron-rules-list').innerHTML = IRON_RULES.map((r) => `
+        <div class="card-soft">
+          <div class="row-wrap" style="margin-bottom:4px;">
+            <span class="pill">${r.num}</span>
+            <span class="fw-800 text-sm">${r.title}</span>
+          </div>
+          <p class="text-xs text-muted" style="line-height:1.45;">${r.desc}</p>
+        </div>
+      `).join('');
+
+      // 4.3 Calendar (Nov 30 = Mon, so zero leading blanks!)
+      document.getElementById('cal-grid').innerHTML = TIMELINE.map((d) => {
+        const dd = state.days[d.dayNum] || { quests: {}, clean: false };
+        const qCount = Object.values(dd.quests || {}).filter(Boolean).length;
+        const comp = !d.isFinal && qCount >= 5 && dd.clean;
+        const sel = state.calSelectedDay === d.dayNum;
+        const icons = [
+          d.isFinal ? '🏆' : (d.isTrain ? (state.workoutMode === 'gym' ? '🏋️' : '🏠') : '💼'),
+          (d.isLidl1 || d.isLidl2) ? '🛒' : '',
+          d.isPhoto ? '📷' : '',
+        ].filter(Boolean).join('');
+        return `
+          <button class="cal-cell ${sel ? 'selected' : ''} ${comp ? 'completed' : ''} ${d.isFinal ? 'final-day' : ''}" onclick="selectCalDay(${d.dayNum})">
+            <div class="cal-num">${d.dateLabel.split(' ')[0]}</div>
+            <div class="cal-icons">${icons}</div>
+            <div class="cal-dot"></div>
+          </button>
+        `;
+      }).join('');
+
+      const cd = TIMELINE[state.calSelectedDay - 1];
+      const cdd = state.days[cd.dayNum] || { quests: {}, clean: false };
+      const cqCount = Object.values(cdd.quests || {}).filter(Boolean).length;
+      document.getElementById('cal-preview').innerHTML = `
+        <div class="row-between" style="flex-wrap:wrap;">
+          <div>
+            <div class="fw-800 text-sm">${cd.isFinal ? '🏆 Финал: Ср, 30 декабря' : `День ${cd.dayNum} • ${cd.wdName}, ${cd.dateLabel}`}</div>
+            <div class="text-xs text-muted mt-2" style="margin-top:2px;">${cd.wkTitle} • Квестов: ${cqCount}/6 • ${cdd.clean ? 'Чистый день ✓' : 'Ещё не закрыт'}</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="jumpToDay(${cd.dayNum})">Открыть в «Сегодня» →</button>
+        </div>
+      `;
+
+      // TikTok 4-Week Quest
+      const tkDone = Object.values(state.tiktok).filter(Boolean).length;
+      document.getElementById('tiktok-count').textContent = `${tkDone} / 4`;
+      document.getElementById('tiktok-list').innerHTML = TIKTOK_STEPS.map((st) => {
+        const done = !!state.tiktok[st.id];
+        return `
+          <div class="check-row ${done ? 'done' : ''}" onclick="toggleTikTok('${st.id}')">
+            <div class="check-box">${done ? '✓' : ''}</div>
+            <div>
+              <div class="text-xs fw-800 text-sage">${st.week} • +45 XP</div>
+              <div class="check-title">${st.title}</div>
+              <div class="check-sub">${st.desc}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleStage0(id) {
+      const was = !!state.stage0[id];
+      state.stage0[id] = !was;
+      saveState();
+      renderPlan();
+      if (!was) showToast('+20 XP — среда очищена!');
+    }
+    function selectCalDay(n) { state.calSelectedDay = n; saveState(); renderPlan(); }
+    function jumpToDay(n) { selectDay(n); switchTab('today'); }
+    function toggleTikTok(id) {
+      const was = !!state.tiktok[id];
+      state.tiktok[id] = !was;
+      saveState();
+      renderPlan();
+      if (!was) { fireConfetti(); showToast('+45 XP — шаг артиста выполнен 🎵'); }
+    }
+    function copyBarberCz() {
+      copyPlainText(document.getElementById('barber-cz-box').textContent, 'ТЗ на чешском скопировано!');
+    }
+
+    /* =====================================================================
+       9. TAB 5: PROGRESS, CHART, SUNDAY AUDIT, PHOTOS & BACKUP
+       ===================================================================== */
+    function renderProgress() {
+      const rpg = computeRpg();
+
+      document.getElementById('prog-rank-sub').textContent =
+        `Уровень ${rpg.level} (${rpg.rank}) • Рейтинг ${rpg.rating}/100 • Побеждено импульсов: ${state.impulsesWon || 0}`;
+      document.getElementById('prog-xp-pill').textContent = `${rpg.xp} XP`;
+
+      // 5 Stats
+      document.getElementById('char-stats-bars').innerHTML = rpg.stats.map((st) => `
+        <div>
+          <div class="row-between text-xs fw-700" style="margin-bottom:4px;">
+            <span>${st.name}</span>
+            <span>${st.val}%</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${Math.max(4, st.val)}%; background:${st.color};"></div>
+          </div>
+        </div>
+      `).join('');
+
+      // 8 Badges
+      const unlocked = rpg.badges.filter((b) => b.unlocked).length;
+      document.getElementById('prog-badges-count').textContent = `${unlocked} / ${rpg.badges.length}`;
+      document.getElementById('prog-badges-grid').innerHTML = rpg.badges.map((b) => `
+        <div class="card-soft" style="text-align:center; padding:12px 8px; ${b.unlocked ? 'background:var(--mint-bg); border-color:var(--mint-border);' : 'opacity:0.45; filter:grayscale(1);'}">
+          <div style="font-size:24px;">${b.icon}</div>
+          <div class="fw-800 text-xs mt-2">${b.name}</div>
+          <div style="font-size:10.5px; color:var(--text-muted); margin-top:2px; line-height:1.25;">${b.desc}</div>
+        </div>
+      `).join('');
+
+      // SVG Weight Chart + Target Trend
+      renderProgressSvg(rpg);
+
+      // Sunday Audit History
+      renderAuditHistory();
+
+      // Photos
+      renderPhotoUploadGrid();
+      renderCompareView();
+    }
+
+    function renderProgressSvg(rpg) {
+      const svg = document.getElementById('progress-svg');
+      const data = state.weights;
+      const diff = (rpg.latestWeight - 78.0).toFixed(1);
+      document.getElementById('chart-delta-pill').textContent =
+        rpg.latestWeight < 78.0 ? `${rpg.latestWeight.toFixed(1)} кг (${diff})` : `${rpg.latestWeight.toFixed(1)} кг`;
+
+      const minY = Math.min(72.8, ...data.map((d) => d.val)) - 0.5;
+      const maxY = Math.max(78.5, ...data.map((d) => d.val)) + 0.5;
+      const W = 360, H = 155, padL = 34, padR = 16, padT = 16, padB = 26;
+      const pw = W - padL - padR, ph = H - padT - padB;
+      const xOfDay = (dayNum) => padL + ((dayNum - 1) / 30) * pw;
+      const yOfVal = (v) => padT + ((maxY - v) / (maxY - minY)) * ph;
+
+      let out = `
+        <line x1="${padL}" y1="${yOfVal(78.0)}" x2="${W - padR}" y2="${yOfVal(73.5)}" stroke="var(--sage)" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.55" />
+        <text x="${padL - 5}" y="${yOfVal(78.0) + 3}" text-anchor="end" fill="var(--text-muted)" font-size="9">78.0</text>
+        <text x="${padL - 5}" y="${yOfVal(73.5) + 3}" text-anchor="end" fill="var(--sage)" font-size="9" font-weight="700">73.5</text>
+        <text x="${xOfDay(1)}" y="${H - 6}" text-anchor="start" fill="var(--text-muted)" font-size="8.5">30 ноя</text>
+        <text x="${xOfDay(16)}" y="${H - 6}" text-anchor="middle" fill="var(--text-muted)" font-size="8.5">15 дек</text>
+        <text x="${xOfDay(31)}" y="${H - 6}" text-anchor="end" fill="var(--text-muted)" font-size="8.5">30 дек</text>
+      `;
+
+      if (data.length > 1) {
+        const pts = data.map((d) => `${xOfDay(d.dayNum)},${yOfVal(d.val)}`).join(' ');
+        out += `<polyline points="${pts}" fill="none" stroke="var(--emerald)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />`;
+      }
+
+      data.forEach((d) => {
+        const cx = xOfDay(d.dayNum), cy = yOfVal(d.val);
+        out += `
+          <circle cx="${cx}" cy="${cy}" r="4.5" fill="var(--surface)" stroke="var(--emerald)" stroke-width="2.5" />
+          <text x="${cx}" y="${cy - 8}" text-anchor="middle" fill="var(--text)" font-size="9" font-weight="700">${d.val.toFixed(1)}</text>
+        `;
+      });
+
+      svg.innerHTML = out;
+
+      // Waist pills from Sunday audits
+      const waists = (state.audits || []).filter((a) => a.waist);
+      document.getElementById('waist-pills-strip').innerHTML = waists.length
+        ? waists.map((a) => `<span class="pill pill-neutral">Талия (${a.label.split(' ')[0]}): <strong>${a.waist} см</strong></span>`).join('')
+        : '<span class="text-xs text-muted">Записывай обхват талии в Воскресном аудите ниже — он появится здесь.</span>';
+    }
+
+    function saveSundayAudit() {
+      const sel = document.getElementById('aud-week');
+      const weekKey = sel.value;
+      const label = sel.options[sel.selectedIndex].text;
+      const weight = document.getElementById('aud-weight').value;
+      const waist = document.getElementById('aud-waist').value;
+      const spent = document.getElementById('aud-spent').value;
+      const clean = document.getElementById('aud-clean').value;
+      const note = document.getElementById('aud-note').value.trim();
+
+      if (!weight && !waist && !spent) {
+        showToast('Заполни хотя бы вес, талию или бюджет', true);
+        return;
+      }
+
+      const entry = { weekKey, label, weight, waist, spent, clean, note };
+      const idx = state.audits.findIndex((a) => a.weekKey === weekKey);
+      if (idx >= 0) state.audits[idx] = entry;
+      else state.audits.push(entry);
+
+      // Also sync weight into weight chart
+      const dayMap = { w1: 7, w2: 14, w3: 21, w4: 28, fin: 31 };
+      const wNum = parseFloat(weight);
+      if (!isNaN(wNum) && wNum > 45 && wNum < 130) {
+        const dNum = dayMap[weekKey];
+        const info = TIMELINE[dNum - 1];
+        const wi = state.weights.findIndex((w) => w.dayNum === dNum);
+        if (wi >= 0) state.weights[wi].val = wNum;
+        else state.weights.push({ date: info.dateLabel, dayNum: dNum, val: wNum });
+        state.weights.sort((a, b) => a.dayNum - b.dayNum);
+      }
+
+      ['aud-weight', 'aud-waist', 'aud-spent', 'aud-clean', 'aud-note'].forEach((id) => {
+        document.getElementById(id).value = '';
+      });
+      saveState();
+      renderProgress();
+      showToast('+30 XP! Воскресный аудит сохранён 📊');
+    }
+
+    function renderAuditHistory() {
+      const box = document.getElementById('audit-history-list');
+      if (!state.audits.length) {
+        box.innerHTML = '<div class="text-xs text-muted">Пока нет сохранённых аудитов. Первый — в воскресенье, 6 декабря.</div>';
+        return;
+      }
+      box.innerHTML = state.audits.map((a) => `
+        <div class="card-soft">
+          <div class="row-between">
+            <strong class="text-sm">${a.label}</strong>
+            <span class="pill">${a.clean || '?'}/7 чистых</span>
+          </div>
+          <div class="row-wrap text-xs text-muted mt-2" style="gap:12px;">
+            ${a.weight ? `<span>⚖️ <strong>${a.weight} кг</strong></span>` : ''}
+            ${a.waist ? `<span>📏 Талия <strong>${a.waist} см</strong></span>` : ''}
+            ${a.spent ? `<span>💳 <strong>${a.spent} Kč</strong></span>` : ''}
+          </div>
+          ${a.note ? `<div class="text-xs mt-2" style="color:var(--text);">«${a.note}»</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    // Photo Diary
+    const PHOTO_SLOTS = [
+      { key: 'start', title: '30 ноября', sub: 'Старт (78 кг)' },
+      { key: 'mid', title: '15 декабря', sub: 'Экватор' },
+      { key: 'end', title: '30 декабря', sub: 'Финал' },
+    ];
+
+    function renderPhotoUploadGrid() {
+      document.getElementById('photo-upload-grid').innerHTML = PHOTO_SLOTS.map((pt) => {
+        const p = state.photos[pt.key] || { front: null, side: null };
+        return `
+          <div class="card-soft">
+            <div class="fw-800 text-sm">${pt.title}</div>
+            <div class="text-xs text-muted" style="margin-bottom:8px;">${pt.sub}</div>
+            <div class="grid-2" style="gap:8px;">
+              ${['front', 'side'].map((ang) => {
+                const img = p[ang];
+                const lbl = ang === 'front' ? 'Анфас' : 'Профиль';
+                return `
+                  <div style="position:relative; aspect-ratio:3/4; border-radius:12px; overflow:hidden; border:1px dashed var(--border-strong); background:var(--surface); display:flex; align-items:center; justify-content:center;">
+                    ${img
+                      ? `<img src="${img}" alt="${lbl}" style="width:100%; height:100%; object-fit:cover;" />
+                         <button onclick="deletePhoto('${pt.key}','${ang}')" style="position:absolute; top:5px; right:5px; background:rgba(0,0,0,0.65); color:#fff; border-radius:6px; padding:2px 6px; font-size:10px; font-weight:700;">✕</button>
+                         <span style="position:absolute; bottom:4px; left:5px; background:rgba(0,0,0,0.6); color:#fff; border-radius:5px; padding:1px 5px; font-size:10px;">${lbl}</span>`
+                      : `<label style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; text-align:center; padding:6px;">
+                           <span style="font-size:20px; color:var(--sage);">+</span>
+                           <span class="text-xs fw-700 text-muted">${lbl}</span>
+                           <input type="file" accept="image/*" onchange="uploadPhoto(event,'${pt.key}','${ang}')" style="display:none;" />
+                         </label>`
+                    }
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function uploadPhoto(ev, key, ang) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const max = 520;
+          let w = img.width, h = img.height;
+          if (w > h && w > max) { h = Math.round((h * max) / w); w = max; }
+          else if (h > max) { w = Math.round((w * max) / h); h = max; }
+          const cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          cv.getContext('2d').drawImage(img, 0, 0, w, h);
+          state.photos[key][ang] = cv.toDataURL('image/jpeg', 0.72);
+          saveState();
+          renderPhotoUploadGrid();
+          renderCompareView();
+          showToast('Фото сжато и сохранено локально 📷');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function deletePhoto(key, ang) {
+      state.photos[key][ang] = null;
+      saveState();
+      renderPhotoUploadGrid();
+      renderCompareView();
+    }
+
+    let cmpPos = 50;
+    function renderCompareView() {
+      const ang = document.getElementById('cmp-angle').value;
+      const lk = document.getElementById('cmp-left').value;
+      const rk = document.getElementById('cmp-right').value;
+      const lImg = state.photos[lk]?.[ang];
+      const rImg = state.photos[rk]?.[ang];
+      const stage = document.getElementById('cmp-stage');
+      const lbls = { start: '30 НОЯ', mid: '15 ДЕК', end: '30 ДЕК' };
+
+      if (!lImg || !rImg) {
+        stage.innerHTML = `<div class="text-xs text-muted" style="text-align:center; padding:24px 10px;">Загрузи оба фото (${lbls[lk]} и ${lbls[rk]} • ${ang === 'front' ? 'Анфас' : 'Профиль'}) выше — здесь появится интерактивный слайдер сравнения.</div>`;
+        return;
+      }
+
+      stage.innerHTML = `
+        <div id="cmp-box" class="cmp-box">
+          <img src="${lImg}" alt="До" />
+          <div id="cmp-after" class="cmp-after" style="clip-path: inset(0 0 0 ${cmpPos}%);">
+            <img src="${rImg}" alt="После" />
+          </div>
+          <span class="cmp-tag" style="left:10px;">ДО: ${lbls[lk]}</span>
+          <span class="cmp-tag" style="right:10px;">ПОСЛЕ: ${lbls[rk]}</span>
+          <div id="cmp-line" class="cmp-line" style="left:${cmpPos}%;"></div>
+          <div id="cmp-knob" class="cmp-knob" style="left:${cmpPos}%;">⇄</div>
+        </div>
+      `;
+
+      const box = document.getElementById('cmp-box');
+      let drag = false;
+      const move = (cx) => {
+        const r = box.getBoundingClientRect();
+        cmpPos = Math.max(2, Math.min(98, ((cx - r.left) / r.width) * 100));
+        document.getElementById('cmp-after').style.clipPath = `inset(0 0 0 ${cmpPos}%)`;
+        document.getElementById('cmp-line').style.left = `${cmpPos}%`;
+        document.getElementById('cmp-knob').style.left = `${cmpPos}%`;
+      };
+      box.onmousedown = (e) => { drag = true; move(e.clientX); };
+      window.onmousemove = (e) => { if (drag) move(e.clientX); };
+      window.onmouseup = () => { drag = false; };
+      box.ontouchstart = (e) => { drag = true; move(e.touches[0].clientX); };
+      box.ontouchmove = (e) => { if (drag) move(e.touches[0].clientX); };
+      box.ontouchend = () => { drag = false; };
+    }
+
+    /* =====================================================================
+       10. MODAL 1: SOS-SHIELD (4-7-8 BREATHING + 15-MIN TIMER)
+       ===================================================================== */
+    function openSosModal() { document.getElementById('sos-modal').classList.add('open'); }
+    function closeSosModal() {
+      document.getElementById('sos-modal').classList.remove('open');
+      stopBreathing();
+    }
+
+    // 4-7-8 Breathing Engine
+    let breathTimer = null, breathActive = false;
+    function toggleBreathing() {
+      if (breathActive) { stopBreathing(); return; }
+      breathActive = true;
+      document.getElementById('breath-btn').textContent = '⏹ Остановить';
+      runBreathCycle();
+    }
+    function stopBreathing() {
+      breathActive = false;
+      clearTimeout(breathTimer);
+      clearInterval(breathTick);
+      const ring = document.getElementById('breath-ring');
+      if (ring) ring.className = 'breath-ring';
+      const ph = document.getElementById('breath-phase');
+      const sc = document.getElementById('breath-sec');
+      const bt = document.getElementById('breath-btn');
+      if (ph) ph.textContent = 'Нажми старт';
+      if (sc) sc.textContent = '4–7–8';
+      if (bt) bt.textContent = '▶ Запустить дыхание';
+    }
+    let breathTick = null;
+    function runBreathCycle() {
+      if (!breathActive) return;
+      const phases = [
+        { cls: 'inhale', label: 'Вдох носом', sec: 4 },
+        { cls: 'hold', label: 'Задержка', sec: 7 },
+        { cls: 'exhale', label: 'Плавный выдох', sec: 8 },
+      ];
+      let pIdx = 0;
+      const nextPhase = () => {
+        if (!breathActive) return;
+        const p = phases[pIdx];
+        const ring = document.getElementById('breath-ring');
+        ring.className = `breath-ring ${p.cls}`;
+        document.getElementById('breath-phase').textContent = p.label;
+        let rem = p.sec;
+        document.getElementById('breath-sec').textContent = `${rem}с`;
+        clearInterval(breathTick);
+        breathTick = setInterval(() => {
+          rem--;
+          if (rem > 0) document.getElementById('breath-sec').textContent = `${rem}с`;
+        }, 1000);
+        breathTimer = setTimeout(() => {
+          pIdx = (pIdx + 1) % 3;
+          nextPhase();
+        }, p.sec * 1000);
+      };
+      nextPhase();
+    }
+
+    // 15-Minute Wave Timer
+    let sosInt = null, sosSec = 15 * 60;
+    function updateSosUI() {
+      const m = String(Math.floor(sosSec / 60)).padStart(2, '0');
+      const s = String(sosSec % 60).padStart(2, '0');
+      document.getElementById('sos-timer-val').textContent = `${m}:${s}`;
+      document.getElementById('sos-timer-bar').style.width = `${(sosSec / (15 * 60)) * 100}%`;
+    }
+    function toggleSosTimer() {
+      const btn = document.getElementById('sos-timer-btn');
+      if (sosInt) {
+        clearInterval(sosInt); sosInt = null;
+        btn.textContent = '▶ Продолжить';
+        return;
+      }
+      btn.textContent = '⏸ Пауза';
+      sosInt = setInterval(() => {
+        sosSec--;
+        updateSosUI();
+        if (sosSec <= 0) {
+          clearInterval(sosInt); sosInt = null;
+          btn.textContent = 'Волна прошла ✓';
+          playGentleChime();
+          showToast('15 минут пройдено! Нажми «Я устоял (+50 XP)» 🛡️');
+        }
+      }, 1000);
+    }
+    function resetSosTimer() {
+      clearInterval(sosInt); sosInt = null;
+      sosSec = 15 * 60;
+      document.getElementById('sos-timer-btn').textContent = '▶ Старт 15 мин';
+      updateSosUI();
+    }
+    function claimImpulseVictory() {
+      state.impulsesWon = (state.impulsesWon || 0) + 1;
+      saveState();
+      closeSosModal();
+      resetSosTimer();
+      renderToday();
+      if (state.activeTab === 'progress') renderProgress();
+      fireConfetti();
+      showToast(`+50 XP! Ты победил импульс (всего побед: ${state.impulsesWon}) 🛡️`);
+    }
+
+    /* =====================================================================
+       11. MODAL 2: INSTALL / DOWNLOAD STANDALONE HTML APP
+       ===================================================================== */
+    function openInstallModal() { document.getElementById('install-modal').classList.add('open'); }
+    function closeInstallModal() { document.getElementById('install-modal').classList.remove('open'); }
+
+    function downloadStandaloneApp() {
+      try {
+        const embedState = document.getElementById('embed-state-check').checked;
+        // Clone document cleanly without open modal state
+        const clone = document.documentElement.cloneNode(true);
+        clone.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('open'));
+        const toastEl = clone.querySelector('#toast');
+        if (toastEl) { toastEl.className = ''; toastEl.textContent = ''; }
+
+        const seedScript = clone.querySelector('#p30-seed-script');
+        if (seedScript) {
+          const safeJson = embedState ? JSON.stringify(state).replace(/<\/script/gi, '<\\/script') : 'null';
+          seedScript.textContent = `window.__P30_EMBEDDED_STATE__ = ${safeJson};`;
+        }
+
+        const fullHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'protocol30.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Файл protocol30.html скачан! Сохрани в «Файлы» на телефоне 📲');
+      } catch (e) {
+        showToast('Не удалось сформировать файл для скачивания', true);
+      }
+    }
+
+    /* =====================================================================
+       12. JSON BACKUP, WIPE, CLIPBOARD, AUDIO, TOAST & CONFETTI
+       ===================================================================== */
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `protocol30-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Бэкап JSON скачан 💾');
+    }
+
+    function importJson(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || typeof parsed !== 'object' || !parsed.meals) throw new Error('Bad JSON');
+          state = mergeState(parsed);
+          saveState();
+          initApp();
+          showToast('Прогресс восстановлен из JSON! ✓');
+        } catch (err) {
+          showToast('Ошибка чтения JSON-файла', true);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    let wipeArmed = false;
+    function handleWipeClick() {
+      const btn = document.getElementById('wipe-data-btn');
+      if (!wipeArmed) {
+        wipeArmed = true;
+        btn.textContent = 'Нажми ещё раз, чтобы точно сбросить всё!';
+        setTimeout(() => { wipeArmed = false; btn.textContent = 'Сбросить весь прогресс к Дню 1'; }, 4000);
+        return;
+      }
+      wipeArmed = false;
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+      initApp();
+      showToast('Прогресс сброшен к Дню 1');
+    }
+
+    function copyPlainText(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg || 'Скопировано!');
+      } catch (e) {
+        showToast('Не удалось скопировать', true);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function playGentleChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [523.25, 659.25].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.06, ctx.currentTime + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.14 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.14);
+          osc.stop(ctx.currentTime + i * 0.14 + 0.45);
+        });
+      } catch (_) {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = `show ${isError ? 'error' : ''}`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.className = ''; }, 2800);
+    }
+
+    // Soft Wellness Confetti Burst
+    function fireConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#2D6A4F', '#52B788', '#95D5B2', '#E07A5F', '#F59E0B'];
+      const pieces = Array.from({ length: 48 }, () => ({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 140,
+        y: canvas.height * 0.35,
+        vx: (Math.random() - 0.5) * 9,
+        vy: -Math.random() * 8 - 3,
+        size: Math.random() * 6 + 4,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 10,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 75,
+      }));
+      function step() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        pieces.forEach((p) => {
+          if (p.life <= 0) return;
+          alive = true;
+          p.x += p.vx; p.y += p.vy; p.vy += 0.24; p.rot += p.vrot; p.life--;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.globalAlpha = Math.min(1, p.life / 25);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        });
+        if (alive) requestAnimationFrame(step);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(step);
+    }
+
+    /* =====================================================================
+       13. APP BOOTSTRAP
+       ===================================================================== */
+    function initApp() {
+      applyTheme();
+      renderPostureUI();
+      updateRestUI();
+      updateSosUI();
+      switchTab(state.activeTab || 'today');
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+
+</body></html>
