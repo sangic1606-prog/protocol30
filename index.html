@@ -1281,13 +1281,13 @@ document.addEventListener('click',function(event){
         </div>
 
         <div class="seg-bar">
-          <button type="button" class="seg-btn active" id="csub-btn-routine" onclick="F30.setCareSub('routine')">🧴 Уход и Волосы</button>
-          <button type="button" class="seg-btn" id="csub-btn-map" onclick="F30.setCareSub('map')">🗓️ Карта 30д</button>
+          <button type="button" class="seg-btn" id="csub-btn-routine" onclick="F30.setCareSub('routine')">🧴 Уход и Волосы</button>
+          <button type="button" class="seg-btn active" id="csub-btn-map" onclick="F30.setCareSub('map')">🗓️ Карта 30д</button>
           <button type="button" class="seg-btn" id="csub-btn-music" onclick="F30.setCareSub('music')">🎵 Творчество</button>
         </div>
 
         <!-- SUB 5.1: CARE & HAIR -->
-        <div id="csub-routine" class="sub-view active">
+        <div id="csub-routine" class="sub-view">
           <div class="stack">
             <!-- AM Routine -->
             <div class="card">
@@ -1295,7 +1295,7 @@ document.addEventListener('click',function(event){
                 <h3 class="h2">☀️ Утренний уход</h3>
                 <span class="pill" id="am-pill">0 / 3</span>
               </div>
-              <div id="am-list" class="stack-sm"></div>
+              <div id="am-list" class="stack-sm"><div class="chk-row "><button type="button" class="chk-btn" onclick="F30.toggleCare('am','am1')"><div class="chk-box"></div><div><div class="chk-t">Мягкое умывание (Balea med гель)</div><div class="chk-s">40 сек тёплой водой + промокнуть бумажным полотенцем.</div></div></button></div><div class="chk-row "><button type="button" class="chk-btn" onclick="F30.toggleCare('am','am2')"><div class="chk-box"></div><div><div class="chk-t">Защита SPF 50+ на всё лицо</div><div class="chk-s">Обязательно каждое утро — ровный тон кожи.</div></div></button></div><div class="chk-row "><button type="button" class="chk-btn" onclick="F30.toggleCare('am','am3')"><div class="chk-box"></div><div><div class="chk-t">Гладкое бритьё по росту волос (раз в 2 дня)</div><div class="chk-s">С мягким гелем без спирта — чистый и свежий вид.</div></div></button></div></div>
             </div>
 
             <!-- PM Routine -->
@@ -1304,7 +1304,7 @@ document.addEventListener('click',function(event){
                 <h3 class="h2">🌙 Вечерний уход</h3>
                 <span class="pill" id="pm-pill">0 / 4</span>
               </div>
-              <div id="pm-list" class="stack-sm"></div>
+              <div id="pm-list" class="stack-sm"><div class="chk-row "><button type="button" class="chk-btn" onclick="F30.toggleCare('pm','pm1')"><div class="chk-box"></div><div><div class="chk-t">Очищение кожи (60 сек)</div><div class="chk-s">Смываем SPF и городскую пыль мягким гелем.</div></div></button></div><div class="chk-row "><button type="button" class="chk-btn" onclick="F30.toggleCare('pm','pm2')"><div class="chk-box"></div><div><div class="chk-t">Базовый вечерний уход / сыворотка</div><div class="chk-s">На полностью сухую кожу тонким слоем.</div></div></button></div><div class="chk-row "><button type="button" class="chk-btn" onclick="F30.toggleCare('pm','pm3')"><div class="chk-box"></div><div><div class="chk-t">Лёгкий увлажняющий барьерный крем</div><div class="chk-s">Через 10–15 минут, некомедогенный.</div></div></button></div><div class="chk-row "><button type="button" class="chk-btn" onclick="F30.toggleCare('pm','pm4')"><div class="chk-box"></div><div><div class="chk-t">Свежая наволочка (раз в 3 дня) + сон до 23:30</div><div class="chk-s">Чистая ткань и 7,5–8 часов сна для свежего лица утром.</div></div></button></div></div>
             </div>
 
             <!-- Haircare & Wolfcut Czech Guide -->
@@ -1334,7 +1334,7 @@ document.addEventListener('click',function(event){
         </div>
 
         <!-- SUB 5.2: 30-DAY CALENDAR MAP -->
-        <div id="csub-map" class="sub-view">
+        <div id="csub-map" class="sub-view active">
           <div class="stack">
             <div class="grid-3">
               <div class="card" style="padding:11px; text-align:center;">
@@ -1362,8 +1362,8 @@ document.addEventListener('click',function(event){
               <div class="cal-wd">
                 <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
               </div>
-              <div id="cal-grid" class="cal-grid"></div>
-              <div id="cal-detail" class="card-soft mt2"></div>
+              <div id="cal-grid" class="cal-grid"><button type="button" class="cal-cell  selected" onclick="F30.inspectDay(1)"><span class="cal-num">30</span><span class="cal-ico">🏋️🛒🛏️</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(2)"><span class="cal-num">1</span><span class="cal-ico">🏋️</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(3)"><span class="cal-num">2</span><span class="cal-ico">🏋️🛏️</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(4)"><span class="cal-num">3</span><span class="cal-ico">🏋️🛒</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(5)"><span class="cal-num">4</span><span class="cal-ico">💼</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(6)"><span class="cal-num">5</span><span class="cal-ico">💼🛏️</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(7)"><span class="cal-num">6</span><span class="cal-ico">💼🛒</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(8)"><span class="cal-num">7</span><span class="cal-ico">🏋️</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(9)"><span class="cal-num">8</span><span class="cal-ico">🏋️🛏️</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(10)"><span class="cal-num">9</span><span class="cal-ico">🏋️</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(11)"><span class="cal-num">10</span><span class="cal-ico">🏋️🛒</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(12)"><span class="cal-num">11</span><span class="cal-ico">💼🛏️</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(13)"><span class="cal-num">12</span><span class="cal-ico">💼</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(14)"><span class="cal-num">13</span><span class="cal-ico">💼🛒</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(15)"><span class="cal-num">14</span><span class="cal-ico">🏋️🛏️</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(16)"><span class="cal-num">15</span><span class="cal-ico">🏋️</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(17)"><span class="cal-num">16</span><span class="cal-ico">🏋️</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(18)"><span class="cal-num">17</span><span class="cal-ico">🏋️🛒🛏️</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(19)"><span class="cal-num">18</span><span class="cal-ico">💼</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(20)"><span class="cal-num">19</span><span class="cal-ico">💼</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(21)"><span class="cal-num">20</span><span class="cal-ico">💼🛒🛏️</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(22)"><span class="cal-num">21</span><span class="cal-ico">🏋️</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(23)"><span class="cal-num">22</span><span class="cal-ico">🏋️</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(24)"><span class="cal-num">23</span><span class="cal-ico">🏋️🛏️</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(25)"><span class="cal-num">24</span><span class="cal-ico">🏋️🛒</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(26)"><span class="cal-num">25</span><span class="cal-ico">💼</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(27)"><span class="cal-num">26</span><span class="cal-ico">💼🛏️</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(28)"><span class="cal-num">27</span><span class="cal-ico">💼🛒</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(29)"><span class="cal-num">28</span><span class="cal-ico">🏋️</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(30)"><span class="cal-num">29</span><span class="cal-ico">🏋️🛏️</span><span class="cal-dot"></span></button><button type="button" class="cal-cell  " onclick="F30.inspectDay(31)"><span class="cal-num">30</span><span class="cal-ico">💼</span><span class="cal-dot"></span></button></div>
+              <div id="cal-detail" class="card-soft mt2"><div class="row-between" style="flex-wrap:wrap;"><div><div class="eb sm">День 1 • Пн, 30 ноя</div><div class="xs muted mt1">Учёба + Тренировка • Задач: 0/5 • Вода: 0.00л</div></div><button type="button" class="btn btn-primary btn-sm" onclick="F30.jumpToDay(1)">Открыть день →</button></div></div>
             </div>
           </div>
         </div>
